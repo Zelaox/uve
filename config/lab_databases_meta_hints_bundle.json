@@ -1,0 +1,15 @@
+{
+  "schema_version": "lab_databases_meta_hints_bundle.v1",
+  "catalog_ref": "config/lab_databases_manifest.json",
+  "uve_hints_ref": "config/lab_databases_uve_meta_hints.json",
+  "triage_hints_ref": "config/lab_databases_triage_meta_hints.json",
+  "neat_hints_ref": "config/lab_databases_neat_meta_hints.json",
+  "merge_policy_ref": "config/lab_databases_meta_hints_merge_policy.json",
+  "overlay_refs": [
+    "config/lab_databases_uve_expansion_hints_overlay.json",
+    "config/lab_databases_classification_map_overlay.json",
+    "config/lab_databases_triage_fingerprint_overlay.json",
+    "config/lab_databases_next_step_catalog_overlay.json",
+    "config/lab_databases_neat_explorer_overlay.json"
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "schema_version": "lab_databases_triage_meta_hints.v1",
+  "finding_definitions": [
+    {
+      "lab_finding_code": "LAB_DB_UNOPENABLE",
+      "human_hint_template_ref": "config/lab_databases_hint_templates.json#LAB_DB_UNOPENABLE"
+    },
+    {
+      "lab_finding_code": "LAB_DB_WAL_ORPHAN",
+      "human_hint_template_ref": "config/lab_databases_hint_templates.json#LAB_DB_WAL_ORPHAN"
+    },
+    {
+      "lab_finding_code": "LAB_DB_CATALOG_DRIFT",
+      "human_hint_template_ref": "config/lab_databases_hint_templates.json#LAB_DB_CATALOG_DRIFT"
+    },
+    {
+      "lab_finding_code": "LAB_DB_RESOLVER_MISMATCH",
+      "human_hint_template_ref": "config/lab_databases_hint_templates.json#LAB_DB_RESOLVER_MISMATCH"
+    },
+    {
+      "lab_finding_code": "LAB_DB_MIGRATION_STATE_INVALID",
+      "human_hint_template_ref": "config/lab_databases_hint_templates.json#LAB_DB_MIGRATION_STATE_INVALID"
+    }
+  ]
+}

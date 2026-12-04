@@ -1,0 +1,13 @@
+{
+  "schema_version": "lab_databases_triage_fingerprint_overlay.v1",
+  "extra_fields_by_prefix": {
+    "LAB_DB_": [
+      "system_id",
+      "migration_state",
+      "sqlite_error_name",
+      "opened_relpath",
+      "canonical_relpath",
+      "wal_sibling_present_at_legacy"
+    ]
+  }
+}

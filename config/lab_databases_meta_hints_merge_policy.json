@@ -1,0 +1,5 @@
+{
+  "schema_version": "lab_databases_meta_hints_merge.v1",
+  "array_merge": "concat_unique",
+  "object_merge": "deep"
+}

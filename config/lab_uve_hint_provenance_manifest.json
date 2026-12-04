@@ -1,0 +1,28 @@
+{
+  "schema_version": "lab_uve_hint_provenance.v1",
+  "project_registry_ref": "config/lab_uve_project_registry.json",
+  "required_display_fields": [
+    "hint_id",
+    "hint_source_manifest_ref",
+    "probe_outcome",
+    "application_outcome",
+    "source_receipt_relpath",
+    "source_receipt_sha256",
+    "related_project_id"
+  ],
+  "optional_fields": [
+    "hint_origin_kind",
+    "follow_up_hint_ids"
+  ],
+  "hint_origin_kinds": [
+    "uve_probe",
+    "expansion_advisor",
+    "neat_meta",
+    "prq_triage",
+    "operator"
+  ],
+  "probe_outcomes": ["PASS", "FAIL", "NOT_VERIFIED"],
+  "application_outcomes": ["applied", "failed", "rejected", "superseded", "chained"],
+  "fixture_test_id": "UVE-HINT-T01",
+  "registry_test_id": "UVE-HINT-T02"
+}

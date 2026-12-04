@@ -1,0 +1,30 @@
+{
+  "schema_version": "lab_databases_catalog.v1",
+  "layout_policy_ref": "config/lab_databases_layout_policy.json",
+  "meta_hints_bundle_ref": "config/lab_databases_meta_hints_bundle.json",
+  "systems": [
+    {
+      "system_id": "uve_triage",
+      "filename": "uve_triage.sqlite",
+      "canonical_database_relpath": "data/Databases/uve_triage_uve_triage.sqlite",
+      "legacy_compat_relpaths": [
+        "logs/uve/uve_triage.sqlite"
+      ],
+      "sidecar_root_relpath": "logs/uve",
+      "domain_manifest_ref": "config/uve_triage_storage_manifest.json",
+      "wal_expected": true,
+      "migration_state": "canonical",
+      "compat_mode_ref": "config/lab_databases_compat_policy.json#compat_modes.db_only_junction",
+      "expected_path_policy_ref": "config/lab_databases_expected_path_policy.json",
+      "uve_meta_hint_keys": [
+        "lab_databases_manifest_reconcile"
+      ],
+      "triage_meta_hint_keys": [
+        "LAB_DB_MIGRATION_STATE_INVALID"
+      ],
+      "neat_meta_hint_keys": [
+        "not_applicable"
+      ]
+    }
+  ]
+}

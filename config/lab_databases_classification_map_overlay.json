@@ -1,0 +1,23 @@
+{
+  "schema_version": "lab_databases_classification_map_overlay.v1",
+  "mappings": [
+    {
+      "lab_finding_code": "LAB_DB_UNOPENABLE",
+      "uve_failure_class": "lab_db_unopenable",
+      "registry_probe_hint": "lab_databases_resolver_contract",
+      "next_step_id": "triage_lab_databases_session"
+    },
+    {
+      "lab_finding_code": "LAB_DB_WAL_ORPHAN",
+      "uve_failure_class": "lab_db_wal_orphan",
+      "registry_probe_hint": "lab_databases_wal_orphan_audit",
+      "next_step_id": "triage_lab_databases_session"
+    },
+    {
+      "lab_finding_code": "LAB_DB_CATALOG_DRIFT",
+      "uve_failure_class": "lab_db_catalog_drift",
+      "registry_probe_hint": "lab_databases_manifest_reconcile",
+      "next_step_id": "triage_lab_databases_session"
+    }
+  ]
+}

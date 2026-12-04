@@ -14,5 +14,6 @@
   "next_step_catalog_ref": "config/lab_uve_next_step_catalog.json",
   "incident_classifier_manifest_ref": "config/lab_uve_incident_classifier_manifest.json",
   "uve_binding_ref": "config/lab_uve_uve_binding.json",
-  "summary_template_relative": "config/lab_uve_incident_summary_template.txt"
+  "summary_template_relative": "config/lab_uve_incident_summary_template.txt",
+  "meta_hints_bundle_ref": "config/lab_databases_meta_hints_bundle.json"
 }

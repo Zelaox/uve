@@ -1,0 +1,9 @@
+{
+  "schema_version": "lab_databases_uve_expansion_hints_overlay.v1",
+  "hints": {
+    "lab_databases_resolver_contract": ["lab_databases_wal_orphan_audit", "lab_databases_manifest_reconcile"],
+    "lab_databases_wal_orphan_audit": ["lab_databases_resolver_contract"],
+    "lab_databases_manifest_reconcile": ["lab_databases_resolver_contract"],
+    "lab_databases_hex_editor_learning": ["lab_databases_resolver_contract"]
+  }
+}

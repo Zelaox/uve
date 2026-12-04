@@ -1,0 +1,10 @@
+{
+  "schema_version": "lab_databases_expected_path.v1",
+  "probe_relpath_by_migration_state": {
+    "legacy_only": "legacy_compat_primary",
+    "dual_write": "canonical_primary",
+    "canonical": "canonical_primary"
+  },
+  "legacy_compat_primary_field": "legacy_compat_relpaths[0]",
+  "canonical_primary_field": "canonical_database_relpath"
+}

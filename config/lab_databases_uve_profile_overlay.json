@@ -1,0 +1,11 @@
+{
+  "schema_version": "lab_databases_uve_profile_overlay.v1",
+  "meta_manifest_ref": "config/lab_databases_uve_meta_manifest.json",
+  "scenario_ids": [
+    "lab_databases_resolver_contract",
+    "lab_databases_layout_flat_contract",
+    "lab_databases_wal_orphan_audit",
+    "lab_databases_manifest_reconcile"
+  ],
+  "cli_smoke_ref": "scripts/debug/run_lab_databases_meta_gate.py"
+}

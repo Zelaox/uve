@@ -1,0 +1,8 @@
+{
+  "schema_version": "lab_databases_layout.v1",
+  "layout_mode": "flat",
+  "canonical_root_relpath": "data/Databases",
+  "canonical_relpath_segment_count_max": 1,
+  "canonical_relpath_pattern": "{canonical_root_relpath}/{system_id}_{filename}",
+  "sidecar_placement": "outside_canonical_root_only"
+}

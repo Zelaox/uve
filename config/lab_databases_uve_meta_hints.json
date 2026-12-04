@@ -1,0 +1,27 @@
+{
+  "schema_version": "lab_databases_uve_meta_hints.v1",
+  "parent_scenarios": [
+    {
+      "parent_scenario_id": "lab_databases_resolver_contract",
+      "gate_id_ref": "lab_databases_resolver_contract",
+      "system_ids_ref": "config/lab_databases_manifest.json"
+    },
+    {
+      "parent_scenario_id": "lab_databases_wal_orphan_audit",
+      "gate_id_ref": "lab_databases_wal_orphan_audit"
+    },
+    {
+      "parent_scenario_id": "lab_databases_manifest_reconcile",
+      "gate_id_ref": "lab_databases_manifest_reconcile"
+    },
+    {
+      "parent_scenario_id": "lab_databases_layout_flat_contract",
+      "gate_id_ref": "lab_databases_layout_flat_contract"
+    },
+    {
+      "parent_scenario_id": "lab_databases_hex_editor_learning",
+      "gate_id_ref": "lab_databases_hex_editor_learning",
+      "system_id": "hex_editor_learning"
+    }
+  ]
+}

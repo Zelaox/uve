@@ -1,0 +1,14 @@
+{
+  "schema_version": "lab_databases_neat_meta_hints.v1",
+  "hints_by_system_id": {
+    "training_experience": {
+      "neat_meta_hint_id": "tem_timeline_db_read_failure",
+      "message_template_ref": "config/lab_databases_hint_templates.json#NEAT_TEM_DB"
+    },
+    "hex_editor_learning": {
+      "neat_meta_hint_id": "learning_db_timeline_read_failure",
+      "message_template_ref": "config/lab_databases_hint_templates.json#NEAT_LEARNING_DB"
+    },
+    "not_applicable": {}
+  }
+}

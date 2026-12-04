@@ -1,0 +1,24 @@
+{
+  "schema_version": "lab_databases_compat.v1",
+  "backup_root_ref": "config/lab_databases_backup_root.json",
+  "default_snapshot_method_ref": "wal_checkpoint_full_then_copy",
+  "snapshot_methods": {
+    "wal_checkpoint_full_then_copy": {
+      "pragmas_before_copy": ["PRAGMA wal_checkpoint(FULL)"],
+      "copy_triple": true
+    }
+  },
+  "compat_modes": {
+    "file_stub": {
+      "description": "Stub only the database file when sidecars share the legacy parent"
+    },
+    "db_only_junction": {
+      "description": "Directory junction allowed only when no sidecars in legacy DB directory"
+    },
+    "none": {
+      "description": "No legacy compat mount"
+    }
+  },
+  "quiesce_checklist_ref": "config/lab_databases_quiesce_checklist.json",
+  "forbid_file_hardlink_when_wal_expected": true
+}

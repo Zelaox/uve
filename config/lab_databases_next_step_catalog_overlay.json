@@ -1,0 +1,18 @@
+{
+  "schema_version": "lab_databases_next_step_overlay.v1",
+  "steps": [
+    {
+      "step_id": "triage_lab_databases_session",
+      "kind": "lab_reducer",
+      "reducer_id": "triage_lab_databases_session",
+      "advisory_only": true
+    },
+    {
+      "step_id": "uve_lab_databases_validate",
+      "kind": "uve_probe",
+      "profile_env_key": "LAB_UVE_LAB_DATABASES_PROFILE_REL",
+      "probe_id": "command_check",
+      "advisory_only": false
+    }
+  ]
+}
