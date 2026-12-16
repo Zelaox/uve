@@ -1,0 +1,10 @@
+{
+  "schema_version": "lab_databases_missing_db.v1",
+  "empty_file_allowed": {
+    "treat_zero_byte_as_present": true
+  },
+  "not_created_yet": {
+    "skip_integrity_probe": true,
+    "skip_path_existence_probe": true
+  }
+}

@@ -20,9 +20,10 @@
   "expansion_evolution_policy_relative_in_pipeline": "config/uve/uve_test_expansion_evolution_policy.json",
   "expansion_feedback_policy_relative_in_pipeline": "config/uve/uve_test_expansion_feedback_policy.json",
   "expansion_proposal_index_relative_from_engine": "config/uve/expansion/proposal_index.json",
-  "expansion_storage_relative_from_lab": "logs/uve/expansion_store.sqlite",
+  "expansion_storage_policy_relative_in_pipeline": "config/uve/uve_evolution_storage_policy.json",
   "expansion_scenario_hints_relative_from_engine": "config/uve/expansion/scenario_expansion_hints.json",
   "expansion_strategy_rank_overlay_relative_from_engine": "config/uve/expansion/strategy_rank_overlay.json",
   "engine_triage_session_report_relative_from_lab": "config/engine_triage_session_report.json",
-  "validate_attach_triage_session_on_success": true
+  "validate_attach_triage_session_on_success": true,
+  "lab_databases_uve_profile_overlay_ref": "config/lab_databases_uve_profile_overlay.json"
 }

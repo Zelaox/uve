@@ -1,0 +1,4 @@
+{
+  "schema_version": "uve_fractal_discovery_adapter_registry.v1",
+  "adapter_manifest_glob": "config/uve_fractal_discovery_adapters/*.json"
+}

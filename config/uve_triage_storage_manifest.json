@@ -1,5 +1,6 @@
 {
   "schema_version": "uve_triage_storage.v1",
+  "lab_databases_system_id": "uve_triage",
   "database_relative_from_lab": "logs/uve/uve_triage.sqlite",
   "wal_mode": true,
   "busy_timeout_ms": 5000,
@@ -24,5 +25,6 @@
     "mcp": "manifest-gated read-only query",
     "locale": "en",
     "storage_sense": "documentation only"
-  }
+  },
+  "fractal_discovery_ref": "config/uve_fractal_discovery_telemetry_manifest.json"
 }

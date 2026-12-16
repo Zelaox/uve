@@ -9,6 +9,7 @@
     "uve_gate",
     "training_observability",
     "flow_triage",
-    "advisor"
+    "advisor",
+    "prq_evidence"
   ]
 }

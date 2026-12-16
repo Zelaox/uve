@@ -1,0 +1,517 @@
+{
+  "schema_version": "lab_release_contract.v1",
+  "release_id": "whole_ai_lab_workspace",
+  "scope": "whole_lab",
+  "project_registry_ref": "config/lab_uve_project_registry.json",
+  "candidate_ref": "logs/uve/lab-release/release_candidate.json",
+  "semantic_review_policy_ref": "config/lab_release_semantic_review_policy.json",
+  "project_coverage": [
+    {
+      "project_id": "ai_lab",
+      "roots_relative": [
+        "docs/",
+        "logs/debug/"
+      ],
+      "source_ref": "config/lab_uve_project_registry.json"
+    },
+    {
+      "project_id": "ai_lab_training",
+      "roots_relative": [
+        "data/training_experience/"
+      ],
+      "source_ref": "config/lab_uve_project_registry.json"
+    },
+    {
+      "project_id": "uve",
+      "roots_relative": [
+        "logs/uve/"
+      ],
+      "source_ref": "config/lab_uve_project_registry.json"
+    },
+    {
+      "project_id": "ailab_engine",
+      "roots_relative": [
+        "engine"
+      ],
+      "source_ref": "config/lab_uve_engine_binding.json"
+    },
+    {
+      "project_id": "aoe_lab",
+      "roots_relative": [
+        "Hex editor/Age of empires II HD exratcor/AOE AI agent/"
+      ],
+      "source_ref": "config/lab_uve_project_registry.json"
+    },
+    {
+      "project_id": "lab_prq",
+      "roots_relative": [
+        "data/prq/",
+        "data/rag/",
+        "data/uve/"
+      ],
+      "source_ref": "config/lab_uve_project_registry.json"
+    },
+    {
+      "project_id": "emulator_workstation",
+      "roots_relative": [
+        "logs/debug/incidents/",
+        "config/lab_uve_emulator_workstation_binding.json"
+      ],
+      "source_ref": "config/lab_uve_project_registry.json"
+    },
+    {
+      "project_id": "ruined_catacombs",
+      "roots_relative": [
+        "The ruined Catacombs/"
+      ],
+      "source_ref": "config/lab_uve_project_registry.json"
+    }
+  ],
+  "requirements": [
+    {
+      "requirement_id": "ai_lab:native_telemetry_implementation",
+      "owner_project_id": "ai_lab",
+      "role": "component_verification",
+      "kind": "uve_profile_gate",
+      "evidence_class": "implementation_fixture",
+      "source_ref": "config/uve_fractal_discovery_verification_manifest.json",
+      "selector": {
+        "project_id": "ai_lab_uve_observability",
+        "acceptance_id": "ALL",
+        "gate_id": "uve_triage_observability_gate",
+        "environment": "isolated_fixture"
+      },
+      "verification_contract_ref": "config/uve_fractal_discovery_verification_manifest.json"
+    },
+    {
+      "requirement_id": "ai_lab:runtime_and_delivery",
+      "owner_project_id": "ai_lab",
+      "role": "runtime_and_delivery",
+      "kind": "bound_delivery",
+      "source_ref": "config/uve_fractal_discovery_verification_manifest.json",
+      "runtime_requirement_id": null
+    },
+    {
+      "requirement_id": "ai_lab_training:verification",
+      "owner_project_id": "ai_lab_training",
+      "role": "verification",
+      "kind": "uve_profile_gate",
+      "evidence_class": "runtime_contract",
+      "source_ref": "config/lab_uve_uve_binding.json",
+      "selector": {
+        "project_id": "ai_lab_training",
+        "profile_ref": null,
+        "gate_id": null
+      }
+    },
+    {
+      "requirement_id": "ai_lab_training:runtime_and_delivery",
+      "owner_project_id": "ai_lab_training",
+      "role": "runtime_and_delivery",
+      "kind": "bound_delivery",
+      "source_ref": "config/lab_uve_uve_binding.json",
+      "runtime_requirement_id": null
+    },
+    {
+      "requirement_id": "uve:verification",
+      "owner_project_id": "uve",
+      "role": "verification",
+      "kind": "engine_witness",
+      "evidence_class": "runtime_contract",
+      "source_ref": "uve-v4-v6-candidate/config/uve/uve_witness_manifest.json",
+      "original_gate_ref": "uve-v4-v6-candidate/logs/uve/gates/witness_gate.json",
+      "original_execution_ref": "uve-v4-v6-candidate/logs/uve/witness/last_approved.json"
+    },
+    {
+      "requirement_id": "uve:runtime_and_delivery",
+      "owner_project_id": "uve",
+      "role": "runtime_and_delivery",
+      "kind": "bound_delivery",
+      "source_ref": "uve-v4-v6-candidate/config/uve/uve_witness_manifest.json",
+      "runtime_requirement_id": null
+    },
+    {
+      "requirement_id": "ailab_engine:verification",
+      "owner_project_id": "ailab_engine",
+      "role": "verification",
+      "kind": "uve_profile_gate",
+      "evidence_class": "runtime_contract",
+      "source_ref": "config/lab_uve_engine_binding.json",
+      "binding_ref": "config/lab_uve_engine_binding.json",
+      "pipeline_key": "uve_training_pipeline_relative_from_lab",
+      "profile_key": "uve_profile_relative_in_pipeline",
+      "gate_key": "uve_gate_id",
+      "candidate_subject_required": true
+    },
+    {
+      "requirement_id": "ailab_engine:runtime_and_delivery",
+      "owner_project_id": "ailab_engine",
+      "role": "runtime_and_delivery",
+      "kind": "bound_delivery",
+      "source_ref": "config/lab_uve_engine_binding.json",
+      "runtime_requirement_id": "ailab_engine:verification"
+    },
+    {
+      "requirement_id": "aoe_lab:verification",
+      "owner_project_id": "aoe_lab",
+      "role": "verification",
+      "kind": "uve_profile_gate",
+      "evidence_class": "runtime_contract",
+      "source_ref": "Hex editor/Age of empires II HD exratcor/AOE AI agent/config/uve/verification_manifest.json",
+      "selector": {
+        "project_id": "aoe_lab",
+        "profile_ref": null,
+        "gate_id": null
+      }
+    },
+    {
+      "requirement_id": "aoe_lab:runtime_and_delivery",
+      "owner_project_id": "aoe_lab",
+      "role": "runtime_and_delivery",
+      "kind": "bound_delivery",
+      "source_ref": "Hex editor/Age of empires II HD exratcor/AOE AI agent/config/uve/verification_manifest.json",
+      "runtime_requirement_id": null
+    },
+    {
+      "requirement_id": "lab_prq:verification",
+      "owner_project_id": "lab_prq",
+      "role": "verification",
+      "kind": "uve_profile_gate",
+      "evidence_class": "runtime_contract",
+      "source_ref": "config/lab_prq_uve_test_manifest.json",
+      "selector": {
+        "project_id": "lab_prq",
+        "profile_ref": null,
+        "gate_id": null
+      }
+    },
+    {
+      "requirement_id": "lab_prq:runtime_and_delivery",
+      "owner_project_id": "lab_prq",
+      "role": "runtime_and_delivery",
+      "kind": "bound_delivery",
+      "source_ref": "config/lab_prq_uve_test_manifest.json",
+      "runtime_requirement_id": null
+    },
+    {
+      "requirement_id": "emulator_workstation:verification",
+      "owner_project_id": "emulator_workstation",
+      "role": "verification",
+      "kind": "uve_profile_gate",
+      "evidence_class": "runtime_contract",
+      "source_ref": "config/lab_uve_emulator_workstation_binding.json",
+      "selector": {
+        "project_id": "emulator_workstation",
+        "profile_ref": null,
+        "gate_id": null
+      }
+    },
+    {
+      "requirement_id": "emulator_workstation:runtime_and_delivery",
+      "owner_project_id": "emulator_workstation",
+      "role": "runtime_and_delivery",
+      "kind": "bound_delivery",
+      "source_ref": "config/lab_uve_emulator_workstation_binding.json",
+      "runtime_requirement_id": null
+    },
+    {
+      "requirement_id": "ruined_catacombs:verification",
+      "owner_project_id": "ruined_catacombs",
+      "role": "verification",
+      "kind": "uve_profile_gate",
+      "evidence_class": "runtime_contract",
+      "source_ref": "config/lab_uve_catacombs_binding.json",
+      "binding_ref": "config/lab_uve_catacombs_binding.json",
+      "pipeline_key": "uve_training_pipeline_relative_from_lab",
+      "profile_key": "uve_profile_relative_in_pipeline",
+      "gate_key": "uve_gate_id",
+      "candidate_subject_required": true
+    },
+    {
+      "requirement_id": "ruined_catacombs:runtime_and_delivery",
+      "owner_project_id": "ruined_catacombs",
+      "role": "runtime_and_delivery",
+      "kind": "bound_delivery",
+      "source_ref": "config/lab_uve_catacombs_binding.json",
+      "runtime_requirement_id": "ruined_catacombs:verification"
+    },
+    {
+      "requirement_id": "ai_lab:independent_semantic_review",
+      "owner_project_id": "ai_lab",
+      "role": "semantic_review",
+      "kind": "semantic_review"
+    },
+    {
+      "requirement_id": "ai_lab:verification",
+      "owner_project_id": "ai_lab",
+      "role": "verification",
+      "kind": "uve_profile_gate",
+      "evidence_class": "runtime_contract",
+      "source_ref": "config/lab_uve_project_registry.json",
+      "selector": {
+        "project_id": "ai_lab",
+        "profile_ref": null,
+        "gate_id": null
+      }
+    }
+  ],
+  "indexed_project_dispositions": [
+    {
+      "project_id": "ai_lab",
+      "disposition": "included",
+      "owner_project_id": "ai_lab",
+      "source_ref": "config/lab_uve_project_registry.json",
+      "reason": "Explicit owning project in release registry"
+    },
+    {
+      "project_id": "ai_lab_evidence_dataset",
+      "disposition": "included",
+      "owner_project_id": "ai_lab",
+      "source_ref": "config/ai_lab_evidence_dataset_manifest.json",
+      "reason": "Source-derived component ownership; owning project verification and runtime/delivery remain mandatory.",
+      "discovery_assessment": "The manifest explicitly supplies this project ID to the Lab evidence-dataset producer. Original profiles bind the Lab root and verify concrete publications.",
+      "acceptance_scope_limit": "Integrity/completeness checks of the selected published evidence dataset, using its manifest and original publication files.",
+      "source_sha256": "sha256:332a01215c8c753fda728b49d4cf5762736220ab86147fb9d9da875de059fa4a"
+    },
+    {
+      "project_id": "ai_lab_incident_bridge",
+      "disposition": "unresolved",
+      "owner_project_id": null,
+      "source_ref": "config/lab_uve_project_registry.json",
+      "reason": "Indexed project has no validated ownership/fixture classification; blocks whole-Lab release.",
+      "discovery_assessment": "The same ID labels the normal Lab bundle-validator, test-instantiated copies of that validator, and an external frozen physical-storage forensic case with FORENSIC_CASE_ROOT. The forensic verifier explicitly does not certify healthy storage/full-volume integrity.",
+      "acceptance_scope_limit": "Lab incident-bundle validation under UVE_AI_LAB_ROOT; separately, reproducibility/integrity assertions of one frozen forensic acquisition."
+    },
+    {
+      "project_id": "ai_lab_storage_lifecycle",
+      "disposition": "included",
+      "owner_project_id": "ai_lab",
+      "source_ref": "config/uve_storage_verification_manifest.json",
+      "reason": "Source-derived component ownership; owning project verification and runtime/delivery remain mandatory.",
+      "discovery_assessment": "The registered storage verification manifest points to the exact original profile/gate/probe/request contract, with a Lab-root-bound validation command.",
+      "acceptance_scope_limit": "Validation of a selected storage-purge request/plan against registered rules.",
+      "source_sha256": "sha256:03a27ebf8b9a62831036f9c6c1cdbbce6c75c42aeeaed64d9adb888a56786990"
+    },
+    {
+      "project_id": "ai_lab_training",
+      "disposition": "included",
+      "owner_project_id": "ai_lab_training",
+      "source_ref": "config/lab_uve_project_registry.json",
+      "reason": "Explicit owning project in release registry"
+    },
+    {
+      "project_id": "ai_lab_uve_observability",
+      "disposition": "included",
+      "owner_project_id": "ai_lab",
+      "source_ref": "config/uve_fractal_discovery_verification_manifest.json",
+      "reason": "Source-derived component ownership; owning project verification and runtime/delivery remain mandatory.",
+      "discovery_assessment": "The Lab verification manifest and Lab-root-bound profiles establish the telemetry component. History contains both isolated pytest slices and a canonical_database_read_only profile; the ID is not globally a fixture.",
+      "acceptance_scope_limit": "Implementation slices under isolated_fixture; separately, the exact canonical database read-only acceptance declared by the live profile.",
+      "source_sha256": "sha256:072ec68a98ed2f35a613bba2c76c19ad5a79f3c8ae43ea0e3116d733285dcc4d"
+    },
+    {
+      "project_id": "ailab_engine",
+      "disposition": "included",
+      "owner_project_id": "ailab_engine",
+      "source_ref": "config/lab_uve_engine_binding.json",
+      "reason": "Explicit owning project in release registry"
+    },
+    {
+      "project_id": "aoe_curriculum_partitions",
+      "disposition": "included",
+      "owner_project_id": "aoe_lab",
+      "source_ref": "uve-v4-v6-candidate/config/uve/profiles/aoe_curriculum_partitions.json",
+      "reason": "Source-derived component ownership; owning project verification and runtime/delivery remain mandatory.",
+      "discovery_assessment": "Original profile watches curriculum_partitions.py, policy_quality.py and agent game-engine sources under the registry AoE domain; its command is one selected pytest partition-contract test. The domain manifest declares the curriculum phase.",
+      "acceptance_scope_limit": "Curriculum partition implementation contract/regression.",
+      "source_sha256": "sha256:2f13e2e35d30c4c25b9295a132e773bbe98c04030e58aadb526fab287408bafe"
+    },
+    {
+      "project_id": "aoe_lab_agent",
+      "disposition": "included",
+      "owner_project_id": "aoe_lab",
+      "source_ref": "config/lab_uve_project_registry.json",
+      "reason": "Source-derived component ownership; owning project verification and runtime/delivery remain mandatory.",
+      "discovery_assessment": "Registry aoe_lab explicitly references learnerdb system aoe_lab_agent and its canonical agent root. The actual domain verification manifest declares project_id aoe_lab_agent and the PPO training-stack application, with separate enabled implementation/live phases. Original acceptance files also distinguish software, artifacts and policy research.",
+      "acceptance_scope_limit": "Only each selected domain phase/acceptance contract; the alias resolves ownership, not verification scope.",
+      "source_sha256": "sha256:0dbd2658b3e17fb809d70e2234d57ec2acec8d2106edab658b38830ade33f030"
+    },
+    {
+      "project_id": "aoe_lab_hex_memory_bridge",
+      "disposition": "unresolved",
+      "owner_project_id": null,
+      "source_ref": "config/lab_uve_project_registry.json",
+      "reason": "Indexed project has no validated ownership/fixture classification; blocks whole-Lab release.",
+      "discovery_assessment": "The producer selects an actual process and concrete checkpoint/field profile; verifier performs read-only native sampling plus regression fixtures and deliberately asserts invalid_for_PPO/no input authority. The contract spans Hex Editor runtime services and AoE adapters; no inspected authority declares one existing master owner for this cross-component scope.",
+      "acceptance_scope_limit": "Read/query and capture integrity, hash-bound decoding, candidate DAT joins, session handling, fixture tensor/action regression. Actual verifier insists native field semantics remain not_verified."
+    },
+    {
+      "project_id": "aoe_lab_learnerdb_foundation",
+      "disposition": "included",
+      "owner_project_id": "aoe_lab",
+      "source_ref": "Hex editor/config/uve/aoe_learnerdb_foundation_acceptance.json",
+      "reason": "Source-derived component ownership; owning project verification and runtime/delivery remain mandatory.",
+      "discovery_assessment": "Actual foundation acceptance binds the agent LearnerDB, real domain manifest/external canonical DB resolver and a specifically limited foundation/checkpoint/GUI contract. The scope includes isolated writer/optimizer fixtures and explicit exclusions of production ingest/native play/research claims.",
+      "acceptance_scope_limit": "Foundation/schema/writer/checkpoint/GUI acceptance exactly as declared, including canonical migration receipt binding where selected.",
+      "source_sha256": "sha256:f87c655fd0bb12cb5393be3f594512469102068ca94a7648d6686bdb0060253d"
+    },
+    {
+      "project_id": "code_fault_injection",
+      "disposition": "unresolved",
+      "owner_project_id": null,
+      "source_ref": "config/lab_uve_project_registry.json",
+      "reason": "Indexed project has no validated ownership/fixture classification; blocks whole-Lab release.",
+      "discovery_assessment": "The actual test constructor creates screen.js and a temporary UVE_GUARD_TEST_ROOT profile with project_id code_fault_injection; it deliberately substitutes healthy adapters, mutates invalid JS, expects rejection, and restores success.",
+      "acceptance_scope_limit": "UVE fault-injection/cache invalidation regression only."
+    },
+    {
+      "project_id": "deep_reference_sources",
+      "disposition": "unresolved",
+      "owner_project_id": null,
+      "source_ref": "config/lab_uve_project_registry.json",
+      "reason": "Indexed project has no validated ownership/fixture classification; blocks whole-Lab release.",
+      "discovery_assessment": "Original profile explicitly declares isolated_fixture and a mutation-work-dir owned fixture-store lease; its command prepares declared reference fixtures.",
+      "acceptance_scope_limit": "UVE isolated reference-source preparation/self-test."
+    },
+    {
+      "project_id": "emulator_workstation",
+      "disposition": "included",
+      "owner_project_id": "emulator_workstation",
+      "source_ref": "config/lab_uve_project_registry.json",
+      "reason": "Explicit owning project in release registry"
+    },
+    {
+      "project_id": "emulator_workstation_runtime",
+      "disposition": "unresolved",
+      "owner_project_id": null,
+      "source_ref": "config/lab_uve_project_registry.json",
+      "reason": "Indexed project has no validated ownership/fixture classification; blocks whole-Lab release.",
+      "discovery_assessment": "Available original profile is generated by a test with an empty SDK/serial/package context and a test-owned log root. Its original constructor explicitly expects V1 approved and V2/V3 not_verified. Canonical emulator_runtime template is a genuine runtime producer, so this ID is not inherently fixture. Two other source profiles are missing in inventory.",
+      "acceptance_scope_limit": "Available profile: UVE standalone runtime orchestration regression. Canonical template: ownership family for actual Workstation runtime materialization only."
+    },
+    {
+      "project_id": "hex_aoe_native_foundation",
+      "disposition": "unresolved",
+      "owner_project_id": null,
+      "source_ref": "config/lab_uve_project_registry.json",
+      "reason": "Indexed project has no validated ownership/fixture classification; blocks whole-Lab release.",
+      "discovery_assessment": "Actual acceptance watches Hex Editor app/UI/native-runtime services and selected DAT reader/launch modules. Its declared scope is native reader fixture, saved-capture view, DAT layout, dataset errors and launch resolution; Hex Editor has a real independent main application entry point and product README.",
+      "acceptance_scope_limit": "Exact native reader/launch foundation contract, including explicit fixture and static dataset assertions."
+    },
+    {
+      "project_id": "hex_editor_dynamic_analysis",
+      "disposition": "unresolved",
+      "owner_project_id": null,
+      "source_ref": "config/lab_uve_project_registry.json",
+      "reason": "Indexed project has no validated ownership/fixture classification; blocks whole-Lab release.",
+      "discovery_assessment": "All six original receipts were inspected: four foundation command passes and two AoK command failures. Profile refs dynamic_foundation.json and dynamic_aok.json are now missing. Output reports fixture/containment checks for foundation and menu/scenario acceptance false for AoK. It is not safe to infer the complete missing profile/gate contract from output text.",
+      "acceptance_scope_limit": "Historical observations only: scoped foundation tests ran; actual AoK command checks failed at menu/scenario acceptance."
+    },
+    {
+      "project_id": "lab_prq",
+      "disposition": "included",
+      "owner_project_id": "lab_prq",
+      "source_ref": "config/lab_uve_project_registry.json",
+      "reason": "Explicit owning project in release registry"
+    },
+    {
+      "project_id": "lab_resource_profiler_bootstrap",
+      "disposition": "included",
+      "owner_project_id": "ai_lab",
+      "source_ref": "mcp_server/diagnostics/lab_resource_profiler/verify_candidate.py",
+      "reason": "Source-derived component ownership; owning project verification and runtime/delivery remain mandatory.",
+      "discovery_assessment": "Actual verifier requires scope isolated_verification, profiles a single explicit own PID and exits on nonproduction self-check status. The configuration explicitly says isolated_verification_fixture_not_production and stdout_only.",
+      "acceptance_scope_limit": "Profiler bootstrap behavior/self-resource measurement in its registered isolated contract.",
+      "source_sha256": "sha256:b3a6fcd1f6d297a155b030519faf80c1e4a54fb4bc4c15fbf9adc3e0f391881a"
+    },
+    {
+      "project_id": "lab_resource_profiler_candidate_tests",
+      "disposition": "included",
+      "owner_project_id": "ai_lab",
+      "source_ref": "uve-v4-v6-candidate/config/uve/profiles/lab_resource_profiler_candidate_tests.json",
+      "reason": "Source-derived component ownership; owning project verification and runtime/delivery remain mandatory.",
+      "discovery_assessment": "The original Lab-root-bound command runs tests/test_lab_resource_profiler.py under pytest. Development environment is not a live resource measurement assertion.",
+      "acceptance_scope_limit": "Profiler implementation/unit regression suite only.",
+      "source_sha256": "sha256:68b7693f5be308aeaba5d7c7986c79a85247c06fd8fe37480d2aad649751aae1"
+    },
+    {
+      "project_id": "ruined_catacombs",
+      "disposition": "included",
+      "owner_project_id": "ruined_catacombs",
+      "source_ref": "config/lab_uve_project_registry.json",
+      "reason": "Explicit owning project in release registry"
+    },
+    {
+      "project_id": "test",
+      "disposition": "unresolved",
+      "owner_project_id": null,
+      "source_ref": "config/lab_uve_project_registry.json",
+      "reason": "Indexed project has no validated ownership/fixture classification; blocks whole-Lab release.",
+      "discovery_assessment": "The original local_profile constructor creates UVE_TEST_ROOT and project_id test/environment test for temporary source files. Individual tests inject TOCTOU mutation, adapter failures and real failure/repair. One observed profile now has environment changed because the test intentionally tampers with it.",
+      "acceptance_scope_limit": "UVE negative/recovery/export test assertions only."
+    },
+    {
+      "project_id": "uve",
+      "disposition": "included",
+      "owner_project_id": "uve",
+      "source_ref": "config/lab_uve_project_registry.json",
+      "reason": "Explicit owning project in release registry"
+    },
+    {
+      "project_id": "uve_engine_deep_flows",
+      "disposition": "unresolved",
+      "owner_project_id": null,
+      "source_ref": "config/lab_uve_project_registry.json",
+      "reason": "Indexed project has no validated ownership/fixture classification; blocks whole-Lab release.",
+      "discovery_assessment": "Original registered profile explicitly declares isolated_fixture and runs the engine regression test suite with its controlled basetemp.",
+      "acceptance_scope_limit": "UVE engine self-regression only."
+    },
+    {
+      "project_id": "uve_workstation_native_delivery",
+      "disposition": "unresolved",
+      "owner_project_id": null,
+      "source_ref": "config/lab_uve_project_registry.json",
+      "reason": "Indexed project has no validated ownership/fixture classification; blocks whole-Lab release.",
+      "discovery_assessment": "Original profiles explicitly declare isolated_fixture and bind UVE_DELIVERY_STAGE_ROOT to configure/build/ctest commands. The actual staged CMake project builds EmulatorWorkstation and emulator_core, establishing product association without making this the active installed owner.",
+      "acceptance_scope_limit": "Exact staged native configuration/build/test output."
+    },
+    {
+      "project_id": "uve_workstation_packaging",
+      "disposition": "unresolved",
+      "owner_project_id": null,
+      "source_ref": "config/lab_uve_project_registry.json",
+      "reason": "Indexed project has no validated ownership/fixture classification; blocks whole-Lab release.",
+      "discovery_assessment": "Original profile explicitly declares isolated_fixture and UVE_DELIVERY_STAGE_ROOT. Its packaging command references cmake/stage_workstation_runtime.cmake; that referenced current source file is missing in the stage root. This is a package-stage historical check, not an actual installed-owner delivery proof.",
+      "acceptance_scope_limit": "Historical isolated packaging command scope only; current script execution is unsupported until original source is recovered."
+    },
+    {
+      "project_id": "workstation_state",
+      "disposition": "unresolved",
+      "owner_project_id": null,
+      "source_ref": "config/lab_uve_project_registry.json",
+      "reason": "Indexed project has no validated ownership/fixture classification; blocks whole-Lab release.",
+      "discovery_assessment": "Original profile explicitly declares isolated_fixture/deep_flow_scope owned_fixture, mutation-work-dir fixture lease and owned deep-flow fixture refs. Build command creates the fixture probe, not the user host application.",
+      "acceptance_scope_limit": "UVE owned-workstation fixture state/build/deep-flow regression."
+    }
+  ],
+  "authorization": "User selected whole AI Lab including project runtime and release requirements; unsupported or missing domain contracts remain blocking.",
+  "authority_input_hashes": {
+    "Hex editor/Age of empires II HD exratcor/AOE AI agent/config/uve/verification_manifest.json": "sha256:d0934d63c21564fb19263d848598d441e8ef63138e8183228f77b183eca1217c",
+    "config/lab_prq_uve_test_manifest.json": "sha256:b57d40a4a31c5bbbd48685a17ca934eaef39e6e945dfa93074def1868b172df3",
+    "config/lab_uve_catacombs_binding.json": "sha256:70e1df65d5f8d5790a12a6ceea240962ec962756809c79091e5ad790f27e3737",
+    "config/lab_uve_emulator_workstation_binding.json": "sha256:a5897bfc33ea32e6b3863de9fc9d48ae62918e5489305ef3ccd5687cca0af02e",
+    "config/lab_uve_engine_binding.json": "sha256:232d483f7b217e97371cc10f1ebe5dd8a00a17527776ec920fc7e03cd2544134",
+    "config/lab_uve_project_registry.json": "sha256:0dbd2658b3e17fb809d70e2234d57ec2acec8d2106edab658b38830ade33f030",
+    "config/lab_uve_uve_binding.json": "sha256:797069ef6433f7942c8ec360ec897e712c454d2f1a06f75b64dc2bb1d0feaec2",
+    "config/uve_fractal_discovery_verification_manifest.json": "sha256:072ec68a98ed2f35a613bba2c76c19ad5a79f3c8ae43ea0e3116d733285dcc4d",
+    "config/uve_triage_proof_manifest.json": "sha256:468018189129561bd28d27885b2633ae584c1b8be9ed74f94b57cfde5eef2e8a",
+    "uve-v4-v6-candidate/config/uve/profiles/ailab_engine_development.json": "sha256:a2e51472b486fcf7d8cbb5c5b3e1920d008772ec68b3d4d6aafac335bc85509a",
+    "uve-v4-v6-candidate/config/uve/profiles/ruined_catacombs_development.json": "sha256:a108df01d2b4a25fd4fbc0c3290dc3edbb31a21f13158311486f791d6582380c",
+    "uve-v4-v6-candidate/config/uve/targets/ailab_engine/contract_check.json": "sha256:1251c32f8060fa1e5978103c709c404f01335eba17c7f90bd70025877a2b87c1",
+    "uve-v4-v6-candidate/config/uve/targets/ailab_engine/project_root.json": "sha256:60f9a5d08cfd47ad2eb179d2a3fdd465df86c3377bc335d3e994ab71f97d30bf",
+    "uve-v4-v6-candidate/config/uve/targets/ruined_catacombs/contract_check.json": "sha256:46361e322461e62c2bd968571bbd79319d32d97f5617bf98f0a89a1aa09c51bf",
+    "uve-v4-v6-candidate/config/uve/targets/ruined_catacombs/project_root.json": "sha256:60f9a5d08cfd47ad2eb179d2a3fdd465df86c3377bc335d3e994ab71f97d30bf",
+    "uve-v4-v6-candidate/config/uve/uve_gate_manifest.json": "sha256:c21114a3926441593f0b140a34fe63c78c7d77f9d8205e465363d47f075cf1ab",
+    "uve-v4-v6-candidate/config/uve/uve_witness_manifest.json": "sha256:44e9767823c18987c060fc1a9a5310539b11ad6e3755164653b96c3e0db6ce84"
+  }
+}

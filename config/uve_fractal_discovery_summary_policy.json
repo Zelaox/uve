@@ -1,0 +1,143 @@
+{
+  "schema_version": "uve_fractal_discovery_summary.v1",
+  "report_schema": "lab_verification_summary.v1",
+  "release_contract": {
+    "contract_ref": "config/lab_release_contract.json",
+    "scope": "whole_lab"
+  },
+  "expected_scope_contracts": [
+    {
+      "requirement_id": "ai_lab:native_telemetry_implementation",
+      "project_id": "ai_lab",
+      "role": "component_verification"
+    },
+    {
+      "requirement_id": "ai_lab:runtime_and_delivery",
+      "project_id": "ai_lab",
+      "role": "runtime_and_delivery"
+    },
+    {
+      "requirement_id": "ai_lab_training:verification",
+      "project_id": "ai_lab_training",
+      "role": "verification"
+    },
+    {
+      "requirement_id": "ai_lab_training:runtime_and_delivery",
+      "project_id": "ai_lab_training",
+      "role": "runtime_and_delivery"
+    },
+    {
+      "requirement_id": "uve:verification",
+      "project_id": "uve",
+      "role": "verification"
+    },
+    {
+      "requirement_id": "uve:runtime_and_delivery",
+      "project_id": "uve",
+      "role": "runtime_and_delivery"
+    },
+    {
+      "requirement_id": "ailab_engine:verification",
+      "project_id": "ailab_engine",
+      "role": "verification"
+    },
+    {
+      "requirement_id": "ailab_engine:runtime_and_delivery",
+      "project_id": "ailab_engine",
+      "role": "runtime_and_delivery"
+    },
+    {
+      "requirement_id": "aoe_lab:verification",
+      "project_id": "aoe_lab",
+      "role": "verification"
+    },
+    {
+      "requirement_id": "aoe_lab:runtime_and_delivery",
+      "project_id": "aoe_lab",
+      "role": "runtime_and_delivery"
+    },
+    {
+      "requirement_id": "lab_prq:verification",
+      "project_id": "lab_prq",
+      "role": "verification"
+    },
+    {
+      "requirement_id": "lab_prq:runtime_and_delivery",
+      "project_id": "lab_prq",
+      "role": "runtime_and_delivery"
+    },
+    {
+      "requirement_id": "emulator_workstation:verification",
+      "project_id": "emulator_workstation",
+      "role": "verification"
+    },
+    {
+      "requirement_id": "emulator_workstation:runtime_and_delivery",
+      "project_id": "emulator_workstation",
+      "role": "runtime_and_delivery"
+    },
+    {
+      "requirement_id": "ruined_catacombs:verification",
+      "project_id": "ruined_catacombs",
+      "role": "verification"
+    },
+    {
+      "requirement_id": "ruined_catacombs:runtime_and_delivery",
+      "project_id": "ruined_catacombs",
+      "role": "runtime_and_delivery"
+    },
+    {
+      "requirement_id": "ai_lab:independent_semantic_review",
+      "project_id": "ai_lab",
+      "role": "semantic_review"
+    },
+    {
+      "requirement_id": "ai_lab:verification",
+      "project_id": "ai_lab",
+      "role": "verification"
+    }
+  ],
+  "scope_selection": "latest_attempt_same_assertion_subject_environment",
+  "receipt_population": "source_namespace_and_receipt_id",
+  "fixture_environments": [
+    "isolated_fixture",
+    "fixture",
+    "isolated_verification"
+  ],
+  "database_dispositions": {
+    "training_experience": {
+      "role": "opt_in_reference_only",
+      "write_schema": false
+    },
+    "mcp_state": {
+      "role": "opt_in_reference_only",
+      "write_schema": false
+    },
+    "document_rag": {
+      "role": "opt_in_reference_only",
+      "write_schema": false
+    },
+    "document_rag_legacy": {
+      "role": "opt_in_reference_only",
+      "write_schema": false
+    },
+    "hex_editor_learning": {
+      "role": "opt_in_reference_only",
+      "write_schema": false
+    },
+    "uve_triage": {
+      "role": "canonical_discovery_store",
+      "write_schema": true
+    },
+    "uve_evolution_advisor": {
+      "role": "source_writer",
+      "write_schema": true
+    },
+    "aoe_lab_agent": {
+      "role": "opt_in_reference_only",
+      "write_schema": false
+    }
+  },
+  "claim_contracts": {},
+  "emergence_criteria": {}
+}

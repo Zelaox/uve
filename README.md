@@ -73,7 +73,7 @@ Optional entry point after editable install: `uve` (same as `python -B -m agent_
 
 The repository also includes the standalone TRIAGE index and incident bridge under `mcp_server/diagnostics/`: manifest-selected ingestion, SQLite migrations, run summaries, fingerprint timelines, comparisons, receipt hash checks, independent gate links, and storage lifecycle policies. Original reports and receipts remain authoritative. `not_observed` in a comparison does not mean a defect was repaired; resolution needs its configured fingerprint-bound gate evidence.
 
-Run the index from this checkout; its default configuration binds the engine to the same repository. [TRIAGE observability](docs/triage-observability.md) explains ingestion, read-only queries, conservative summary states, and optional external AI Lab bindings.
+Run the index from this checkout; its default configuration binds the engine to the same repository. [TRIAGE observability](docs/triage-observability.md) explains ingestion, read-only queries, conservative summary states, and optional external AI Lab bindings. [Native fractal discovery](docs/native-fractal-discovery.md) documents manifest-driven discovery telemetry, sixteen native metrics, migrations `007`–`009`, and slice verification (`verify_fractal_discovery.py`).
 
 The [unified UVE/TRIAGE/RE skill](.agents/skills/lab-uve-triage-bridge/SKILL.md) adds Learning DB reuse before reverse engineering, byte-bound analysis, and scoped forensic acquisition. Hex Editor and its Learning DB are external tools. UVE's generic command adapter can verify frozen evidence assertions; the engine does not ship a physical-disk imaging or disk-health certification adapter.
 

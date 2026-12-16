@@ -1,0 +1,9 @@
+{
+  "producer_ref": "engine_session",
+  "source_system_id": "engine_triage_session_report",
+  "candidate_origin": "diagnostic_observation",
+  "candidate_origins": ["diagnostic_observation", "architectural_hypothesis", "unregistered_observation", "derived_lineage", "module_dependency"],
+  "taxonomy_binding_ref": "uve_failure_classes",
+  "evidence_source_refs": ["document_rag"],
+  "identity_fields": ["diagnostic_code", "code", "rule_id"]
+}

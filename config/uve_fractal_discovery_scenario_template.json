@@ -1,0 +1,4 @@
+{
+  "schema_version": "uve_fractal_discovery_scenario_template.v1",
+  "body": "def {test_name}():\n    import json\n    from pathlib import Path\n    anchor = {anchor_literal}\n    code = {code_literal}\n    catalog_ref = {catalog_literal}\n    container_name = {container_literal}\n    root = next((parent for parent in Path(__file__).resolve().parents if (parent / anchor).is_file()), None)\n    assert root is not None\n    catalog = json.loads((root / catalog_ref).read_text(encoding='utf-8'))\n    assert code not in catalog[container_name]\n"
+}

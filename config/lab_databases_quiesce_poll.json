@@ -1,0 +1,5 @@
+{
+  "schema_version": "lab_databases_quiesce_poll.v1",
+  "timeout_seconds": 120,
+  "interval_seconds": 2
+}

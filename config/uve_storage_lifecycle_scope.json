@@ -1,6 +1,7 @@
 {
   "schema_version": "uve_storage_lifecycle_scope.v1",
   "roots": [
+    {"relative": "data/Databases", "data_class_ref": "sqlite_observability_history", "file_globs": ["**/*.db", "**/*.sqlite", "**/*.sqlite3", "**/*-wal", "**/*-shm"]},
     {"relative": "logs/uve/storage-scratch", "data_class_ref": "temp_ephemeral", "file_globs": ["*.tmp", "*.scratch"]},
     {"relative": "logs/uve/expansion_regression_probe", "data_class_ref": "uve_pass_run_scratch", "file_globs": ["*.tmp", "*.scratch"]}
   ],

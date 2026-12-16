@@ -20,6 +20,8 @@ Triage projects observation fields through `config/uve/uve_deep_flow_manifest.js
 
 Contract coverage lives in `tests/test_uve_deep_flow.py` and is part of the witness contract set.
 
+Deep-flow triage can optionally index native discovery events when the Lab sidecar binding is available (`flow triage --index`). Semantic discovery totals, graph entities and sixteen native metrics are owned by the TRIAGE fractal schema—see [native fractal discovery](native-fractal-discovery.md).
+
 ## AI Lab incident bundle profile (external workspace)
 
 A locally supplied incident-bundle profile watches AI Lab bridge manifests and runs:

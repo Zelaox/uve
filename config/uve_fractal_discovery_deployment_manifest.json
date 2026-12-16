@@ -1,0 +1,24 @@
+{
+  "schema_version": "uve_fractal_discovery_deployment.v1",
+  "receipt_schema": "uve_fractal_discovery_deployment_receipt.v1",
+  "compat_policy_ref": "config/lab_databases_compat_policy.json",
+  "quiesce_checklist_ref": "config/lab_databases_quiesce_checklist.json",
+  "active_work_ref": "config/uve_storage_active_work_manifest.json",
+  "actor_ref": "codex",
+  "verification_project_id": "ai_lab_uve_observability",
+  "required_acceptance_ids": [
+    "M6",
+    "ALL"
+  ],
+  "receipt_root_relative": "docs/plans/native_fractal_discovery_telemetry_20261211/evidence/implementation_20261212",
+  "systems": [
+    {
+      "system_id": "uve_triage",
+      "schema_kind": "uve_index"
+    },
+    {
+      "system_id": "uve_evolution_advisor",
+      "schema_kind": "advisor_outbox"
+    }
+  ]
+}

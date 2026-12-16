@@ -1,0 +1,9 @@
+{
+  "producer_ref": "lab_session",
+  "source_system_id": "lab_triage_session_json",
+  "candidate_origin": "diagnostic_observation",
+  "candidate_origins": ["diagnostic_observation", "architectural_hypothesis", "unregistered_observation", "derived_lineage", "module_dependency"],
+  "taxonomy_binding_ref": "lab_classification",
+  "evidence_source_refs": ["document_rag"],
+  "identity_fields": ["diagnostic_code", "code", "rule_id"]
+}

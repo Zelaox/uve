@@ -1,0 +1,6 @@
+{
+  "schema_version": "lab_databases_stub_removal_ack.v1",
+  "operator_acknowledged": true,
+  "ack_note": "Post-migration symlink removal authorized by lab operator after green wal_orphan and resolver probes.",
+  "waive_seven_day_stabilization": true
+}

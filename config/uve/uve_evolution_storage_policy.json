@@ -1,6 +1,6 @@
 {
   "schema_version": "ailab.uve.evolution_storage_policy.v1",
-  "database_relative_from_lab": "logs/uve/expansion_store.sqlite",
+  "lab_databases_system_id": "uve_evolution_advisor",
   "schema_sql_ref": "config/uve/uve_evolution_storage_schema.sql",
   "evidence_hold_policy_ref": "config/uve/uve_evolution_evidence_hold_policy.json",
   "wal_mode": true,
@@ -12,5 +12,7 @@
   "compaction_after_advisor_run": false,
   "abort_on_hold_conflict": true,
   "backup_before_compact": false,
-  "jsonl_export_max_bytes": 1048576
+  "jsonl_export_max_bytes": 1048576,
+  "discovery_outbox_schema_ref": "config/uve/uve_fractal_discovery_outbox.sql",
+  "discovery_outbox_table": "discovery_outbox"
 }

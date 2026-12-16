@@ -9,7 +9,7 @@ import sqlite3
 from pathlib import Path
 from threading import Event, Thread
 
-from .uve_triage_storage_lease import lease, under
+from .uve_triage_storage_lease import lease, under, lease_roots
 from .uve_triage_store import load_config
 
 
@@ -28,7 +28,7 @@ def storage_work(config, work_root, writer_kind, *, linked_run=None):
     relative = root.relative_to(config.root).as_posix()
     active = policy['active_work']
     roots = ([row['relative'] for row in policy['scope']['roots']] if active['writer_scope_kinds'][writer_kind] == 'cleanup'
-             else active['lease_root_prefixes'])
+             else lease_roots(config, policy))
     if not any(under(relative, row) for row in roots):
         yield None
         return

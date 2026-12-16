@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 from typing import Any
+from datetime import datetime
 
 from agent_training.manifest_loader import ManifestError
 
@@ -55,6 +56,14 @@ def validate_probe_receipt(doc: dict[str, Any]) -> list[str]:
         errors.append("passed forbidden when identity_stable is false")
     if "subject_identity" not in doc:
         errors.append("missing subject_identity")
+    if 'started_at' in doc or 'completed_at' in doc:
+        try:
+            start = datetime.fromisoformat(doc['started_at'].replace('Z', '+00:00'))
+            end = datetime.fromisoformat(doc['completed_at'].replace('Z', '+00:00'))
+            if start.tzinfo is None or end.tzinfo is None or end < start:
+                errors.append('probe native timestamps must be timezone aware and ordered')
+        except (ValueError, KeyError, TypeError, AttributeError):
+            errors.append('invalid probe native timestamps')
     return errors
 
 
@@ -71,6 +80,12 @@ def validate_gate_receipt(doc: dict[str, Any]) -> list[str]:
         errors.append("gate receipt requires probe_receipt_refs")
     if not doc.get("gate_evaluator_ref"):
         errors.append("gate requires independent evaluator")
+    if 'evaluated_at' in doc:
+        try:
+            if datetime.fromisoformat(doc['evaluated_at'].replace('Z', '+00:00')).tzinfo is None:
+                errors.append('gate native timestamp must be timezone aware')
+        except (ValueError, TypeError, AttributeError):
+            errors.append('invalid gate native timestamp')
     return errors
 
 

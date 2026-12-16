@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import uuid
+from datetime import datetime, timezone
 from typing import Any
 
 from agent_training.content_hash import content_hash
@@ -187,6 +188,7 @@ def _gate_receipt(
     ]
     doc: dict[str, Any] = {
         "schema_version": "uve_gate_receipt.v1",
+        "evaluated_at": datetime.now(timezone.utc).isoformat(),
         "gate_id": gate_id,
         "gate_evaluator_ref": gate_evaluator_ref,
         "probe_receipt_refs": refs,

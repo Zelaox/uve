@@ -1,0 +1,72 @@
+{
+  "schema_version": "lab_uve_project_registry.v1",
+  "registry_authority_ref": "config/lab_uve_project_registry.json",
+  "projects": [
+    {
+      "project_id": "ai_lab",
+      "display_name": "AI Lab (core)",
+      "canonical_roots": [
+        "docs/",
+        "logs/debug/"
+      ]
+    },
+    {
+      "project_id": "ai_lab_training",
+      "display_name": "AI Lab training / TEM",
+      "canonical_roots": [
+        "data/training_experience/"
+      ]
+    },
+    {
+      "project_id": "uve",
+      "display_name": "UVE probes and gates",
+      "canonical_roots": [
+        "logs/uve/"
+      ]
+    },
+    {
+      "project_id": "ailab_engine",
+      "display_name": "Engine / NEAT",
+      "canonical_roots": [
+        "config/neat_llm_explorer_manifest.json"
+      ]
+    },
+    {
+      "project_id": "aoe_lab",
+      "display_name": "Age of Empires II Lab agent",
+      "canonical_roots": [
+        "Hex editor/Age of empires II HD exratcor/AOE AI agent/"
+      ],
+      "learnerdb_system_id_ref": "config/lab_databases_manifest.json#systems.aoe_lab_agent"
+    },
+    {
+      "project_id": "lab_prq",
+      "display_name": "Lab persistent retry queue",
+      "canonical_roots": [
+        "data/prq/",
+        "data/rag/",
+        "data/uve/"
+      ]
+    },
+    {
+      "project_id": "emulator_workstation",
+      "display_name": "Emulator Workstation (UVE host)",
+      "canonical_roots": [
+        "logs/debug/incidents/",
+        "config/lab_uve_emulator_workstation_binding.json"
+      ],
+      "binding_ref": "config/lab_uve_emulator_workstation_binding.json",
+      "workstation_exe_env_key": "WORKSTATION_EXE",
+      "source_root_env_key": "EMULATOR_SOURCE_ROOT",
+      "receipt_authority_note": "Immutable probe/gate receipts live under the active install's training_pipeline/logs/uve resolved from running ExecutablePath (or WORKSTATION_EXE). Lab canonical_roots hold triage indexes only — never bind receipts to a stripped logs-only Emulator tree."
+    },
+    {
+      "project_id": "ruined_catacombs",
+      "display_name": "Ruined Catacombs",
+      "canonical_roots": [
+        "The ruined Catacombs/"
+      ],
+      "binding_ref": "config/lab_uve_catacombs_binding.json"
+    }
+  ]
+}

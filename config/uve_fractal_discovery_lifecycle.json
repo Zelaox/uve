@@ -1,0 +1,105 @@
+{
+  "schema_version": "uve_fractal_discovery_lifecycle.v1",
+  "hypothesis": {
+    "initial": "proposed",
+    "transitions": {
+      "proposed": [
+        "investigating",
+        "confirmed",
+        "rejected",
+        "blocked"
+      ],
+      "investigating": [
+        "confirmed",
+        "rejected",
+        "blocked"
+      ],
+      "blocked": [
+        "investigating",
+        "rejected"
+      ],
+      "confirmed": [
+        "investigating"
+      ],
+      "rejected": [
+        "investigating"
+      ]
+    }
+  },
+  "node": {
+    "initial": "queued",
+    "open": [
+      "queued",
+      "exploring",
+      "blocked"
+    ],
+    "transitions": {
+      "queued": [
+        "exploring",
+        "blocked",
+        "answered",
+        "pruned",
+        "not_applicable"
+      ],
+      "exploring": [
+        "blocked",
+        "answered",
+        "pruned",
+        "not_applicable"
+      ],
+      "blocked": [
+        "exploring",
+        "pruned",
+        "not_applicable"
+      ],
+      "answered": [
+        "exploring"
+      ],
+      "pruned": [
+        "exploring"
+      ],
+      "not_applicable": [
+        "exploring"
+      ]
+    }
+  },
+  "prune_reasons": [
+    "evidence_ruled_out",
+    "policy_limit",
+    "no_progress",
+    "not_applicable"
+  ],
+  "edge_kinds": [
+    "expansion",
+    "alternative",
+    "depends_on",
+    "shared_evidence"
+  ],
+  "lineage_kinds": [
+    "derived_from",
+    "mutated_from",
+    "repair_of"
+  ],
+  "candidate_kinds": [
+    "analysis_variant",
+    "expansion_proposal",
+    "repair",
+    "unregistered_observation"
+  ],
+  "candidate_kind_requirements": {
+    "repair": ["finding_fingerprint", "repair_claim_ref"]
+  },
+  "candidate_origins": [
+    "diagnostic_observation",
+    "architectural_hypothesis",
+    "module_dependency",
+    "unregistered_observation",
+    "derived_lineage"
+  ],
+  "evidence_required_states": ["answered"],
+  "hypothesis_open_states": ["proposed", "investigating", "blocked"],
+  "maturities": [
+    "native",
+    "historical_reconstructed"
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "producer_ref": "training_curriculum",
+  "source_system_id": "training_curriculum_report",
+  "candidate_origin": "diagnostic_observation",
+  "candidate_origins": ["diagnostic_observation", "architectural_hypothesis", "unregistered_observation", "derived_lineage"],
+  "taxonomy_binding_ref": "uve_failure_classes",
+  "evidence_source_refs": ["document_rag"],
+  "identity_fields": ["diagnostic_code", "code", "rule_id"],
+  "children_field": "subquestions"
+}

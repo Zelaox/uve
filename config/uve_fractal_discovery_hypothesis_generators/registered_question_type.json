@@ -1,0 +1,10 @@
+{
+  "schema_version": "uve_fractal_discovery_hypothesis_generator.v1",
+  "generator_id": "registered_question_type",
+  "output_question_schema": {
+    "question_type": "registered_generator_question",
+    "question_field": "question",
+    "required": ["question", "discriminator_ref"]
+  },
+  "event_types": ["node_created", "hypothesis_created"]
+}

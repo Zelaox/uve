@@ -4,6 +4,127 @@
   "meta_hints_bundle_ref": "config/lab_databases_meta_hints_bundle.json",
   "systems": [
     {
+      "system_id": "training_experience",
+      "filename": "tem.db",
+      "canonical_database_relpath": "data/Databases/training_experience_tem.db",
+      "legacy_compat_relpaths": [
+        "data/training_experience/tem.db"
+      ],
+      "sidecar_root_relpath": "data/training_experience",
+      "domain_manifest_ref": "config/training_experience_memory_manifest.json",
+      "wal_expected": true,
+      "migration_state": "canonical",
+      "compat_mode_ref": "config/lab_databases_compat_policy.json#compat_modes.file_stub",
+      "expected_path_policy_ref": "config/lab_databases_expected_path_policy.json",
+      "protected_class_ref": "config/uve_storage_lifecycle_policy.json",
+      "uve_meta_hint_keys": [
+        "lab_databases_resolver_contract"
+      ],
+      "triage_meta_hint_keys": [
+        "LAB_DB_UNOPENABLE",
+        "LAB_DB_WAL_ORPHAN"
+      ],
+      "neat_meta_hint_keys": [
+        "tem_timeline_db_read_failure"
+      ]
+    },
+    {
+      "system_id": "mcp_state",
+      "filename": "mcp.db",
+      "canonical_database_relpath": "data/Databases/mcp_state_mcp.db",
+      "legacy_compat_relpaths": [
+        "data/mcp_state/mcp.db"
+      ],
+      "sidecar_root_relpath": "data/mcp_state",
+      "domain_manifest_ref": "config/mcp_config.json",
+      "wal_expected": true,
+      "migration_state": "canonical",
+      "compat_mode_ref": "config/lab_databases_compat_policy.json#compat_modes.file_stub",
+      "expected_path_policy_ref": "config/lab_databases_expected_path_policy.json",
+      "uve_meta_hint_keys": [
+        "lab_databases_resolver_contract"
+      ],
+      "triage_meta_hint_keys": [
+        "LAB_DB_UNOPENABLE",
+        "LAB_DB_CATALOG_DRIFT"
+      ],
+      "neat_meta_hint_keys": [
+        "not_applicable"
+      ]
+    },
+    {
+      "system_id": "document_rag",
+      "filename": "index.sqlite",
+      "canonical_database_relpath": "data/Databases/document_rag_index.sqlite",
+      "legacy_compat_relpaths": [
+        "data/rag/index.sqlite"
+      ],
+      "sidecar_root_relpath": "data/rag",
+      "domain_manifest_ref": "config/rag_config.json",
+      "wal_expected": false,
+      "snapshot_method_ref": "file_copy_triple",
+      "migration_state": "canonical",
+      "compat_mode_ref": "config/lab_databases_compat_policy.json#compat_modes.file_stub",
+      "expected_path_policy_ref": "config/lab_databases_expected_path_policy.json",
+      "uve_meta_hint_keys": [
+        "lab_databases_resolver_contract"
+      ],
+      "triage_meta_hint_keys": [
+        "LAB_DB_UNOPENABLE"
+      ],
+      "neat_meta_hint_keys": [
+        "not_applicable"
+      ]
+    },
+    {
+      "system_id": "document_rag_legacy",
+      "filename": "rag.sqlite",
+      "canonical_database_relpath": "data/Databases/document_rag_legacy_rag.sqlite",
+      "legacy_compat_relpaths": [
+        "data/rag/rag.sqlite"
+      ],
+      "sidecar_root_relpath": "data/rag",
+      "domain_manifest_ref": "config/rag_config.json",
+      "wal_expected": false,
+      "snapshot_method_ref": "file_copy_triple",
+      "migration_state": "canonical",
+      "compat_mode_ref": "config/lab_databases_compat_policy.json#compat_modes.file_stub",
+      "expected_path_policy_ref": "config/lab_databases_expected_path_policy.json",
+      "uve_meta_hint_keys": [
+        "lab_databases_manifest_reconcile"
+      ],
+      "triage_meta_hint_keys": [
+        "LAB_DB_CATALOG_DRIFT"
+      ],
+      "neat_meta_hint_keys": [
+        "not_applicable"
+      ],
+      "missing_db_policy_ref": "config/lab_databases_missing_db_policy.json#empty_file_allowed"
+    },
+    {
+      "system_id": "hex_editor_learning",
+      "filename": "learning.sqlite",
+      "canonical_database_relpath": "data/Databases/hex_editor_learning_learning.sqlite",
+      "legacy_compat_relpaths": [
+        "data/runtime/hex_editor/learning_db/learning.sqlite"
+      ],
+      "sidecar_root_relpath": "data/runtime/hex_editor/learning_db",
+      "domain_manifest_ref": "config/hex_editor.json",
+      "wal_expected": true,
+      "migration_state": "canonical",
+      "compat_mode_ref": "config/lab_databases_compat_policy.json#compat_modes.file_stub",
+      "expected_path_policy_ref": "config/lab_databases_expected_path_policy.json",
+      "uve_meta_hint_keys": [
+        "lab_databases_hex_editor_learning"
+      ],
+      "triage_meta_hint_keys": [
+        "LAB_DB_UNOPENABLE"
+      ],
+      "neat_meta_hint_keys": [
+        "learning_db_timeline_read_failure"
+      ]
+    },
+    {
       "system_id": "uve_triage",
       "filename": "uve_triage.sqlite",
       "canonical_database_relpath": "data/Databases/uve_triage_uve_triage.sqlite",
@@ -25,6 +146,54 @@
       "neat_meta_hint_keys": [
         "not_applicable"
       ]
+    },
+    {
+      "system_id": "uve_evolution_advisor",
+      "filename": "expansion_store.sqlite",
+      "canonical_database_relpath": "data/Databases/uve_evolution_advisor_expansion_store.sqlite",
+      "legacy_compat_relpaths": [
+        "logs/uve/expansion_store.sqlite"
+      ],
+      "sidecar_root_relpath": "logs/uve",
+      "domain_manifest_ref": "uve-v4-v6-candidate/config/uve/uve_evolution_storage_policy.json",
+      "wal_expected": true,
+      "migration_state": "canonical",
+      "compat_mode_ref": "config/lab_databases_compat_policy.json#compat_modes.db_only_junction",
+      "expected_path_policy_ref": "config/lab_databases_expected_path_policy.json",
+      "uve_meta_hint_keys": [
+        "lab_databases_resolver_contract"
+      ],
+      "triage_meta_hint_keys": [
+        "LAB_DB_UNOPENABLE"
+      ],
+      "neat_meta_hint_keys": [
+        "not_applicable"
+      ]
+    },
+    {
+      "system_id": "aoe_lab_agent",
+      "filename": "learnerdb.sqlite",
+      "canonical_database_relpath": "data/Databases/aoe_lab_agent_learnerdb.sqlite",
+      "legacy_compat_relpaths": [],
+      "domain_manifest_ref": "Hex editor/Age of empires II HD exratcor/AOE AI agent/config/aoe_lab_learnerdb_manifest.json",
+      "wal_expected": true,
+      "migration_state": "canonical",
+      "compat_mode_ref": "config/lab_databases_compat_policy.json#compat_modes.none",
+      "expected_path_policy_ref": "config/lab_databases_expected_path_policy.json",
+      "uve_meta_hint_keys": [
+        "aoe_lab_learnerdb_uve_meta_manifest"
+      ],
+      "triage_meta_hint_keys": [
+        "AOE_LEARNERDB_SCHEMA_DRIFT",
+        "AOE_LEARNERDB_QUERY_FAILED",
+        "AOE_LEARNERDB_SPOOL_REPLAY_FAIL",
+        "AOE_LEARNERDB_IDENTITY_COLLISION"
+      ],
+      "neat_meta_hint_keys": [
+        "not_applicable"
+      ],
+      "reserved": false,
+      "sidecar_root_relpath": "Hex editor/Age of empires II HD exratcor/AOE AI agent/data/learnerdb"
     }
   ]
 }

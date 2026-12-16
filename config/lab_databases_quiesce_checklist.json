@@ -1,0 +1,10 @@
+{
+  "schema_version": "lab_databases_quiesce.v1",
+  "process_groups": [
+    {"id": "mcp_server", "description_ref": "stop_mcp"},
+    {"id": "training_gui", "description_ref": "stop_training_gui"},
+    {"id": "uve_triage_ingest", "description_ref": "stop_uve_triage_ingest"},
+    {"id": "hex_learning_db_sync", "description_ref": "stop_hex_learning_db_sync"}
+  ],
+  "open_handle_poll_seconds_ref": "config/lab_databases_quiesce_poll.json"
+}

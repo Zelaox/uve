@@ -1,0 +1,4 @@
+{
+  "schema_version": "lab_databases_backup_root.v1",
+  "backup_root_relative_from_lab": "logs/debug/lab_databases_migration_backups"
+}

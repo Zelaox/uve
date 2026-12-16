@@ -1,0 +1,13 @@
+{
+  "schema_version": "uve_fractal_discovery_backfill.v1",
+  "report_schema": "uve_fractal_discovery_backfill_report.v1",
+  "root_kinds": [
+    "lab",
+    "pipeline"
+  ],
+  "automated_backfill_enabled": false,
+  "allow_explicit_replay": true,
+  "batch_label": "historical-semantic-discovery-replay",
+  "export_source_type": "native_fractal_discovery_export",
+  "unsupported_source_policy": "explicit_gap_no_inference_from_certainty_or_run_links"
+}

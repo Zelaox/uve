@@ -32,6 +32,10 @@ def pipeline_document(config, relative):
 
 def source_project(config, spec, source, document):
     route = source.route
+    if route.get('required_schema') and document.get('schema_version') != route['required_schema']:
+        raise ValueError('Source schema does not match registered route')
+    if route.get('require_native_project') and not identifier(document.get('project_id')):
+        raise ValueError('Native project binding required')
     subject = document.get('subject_identity') or {}
     project = identifier(subject.get('project_id') or document.get('project_id')) or route['project_id']
     if route['normalizer'] == 'bundle' and (document.get('ailab_engine') or {}).get('binding_ref') == spec['engine_binding_ref']:
@@ -69,7 +73,9 @@ def discover(config, spec, source_types=None):
             ('advisor_jsonl', 'advisor_policy_ref_in_pipeline', 'jsonl_relative_from_lab'),
         ):
             if within(config.pipeline, spec[ref]).is_file():
-                bound[key] = pipeline_document(config, spec[ref])[field]
+                doc = pipeline_document(config, spec[ref])
+                if field in doc:
+                    bound[key] = doc[field]
     for original in spec['routes']:
         if source_types is not None and original['source_type'] not in source_types:
             continue
@@ -147,7 +153,7 @@ def jsonl(raw: bytes, limit: int) -> list[dict]:
     return [json.loads(line) for line in lines]
 
 
-def sqlite_rows(source: Source, limit: int) -> dict[str, list[dict]]:
+def sqlite_rows(source: Source, limit: int, *, extra_tables=()) -> dict[str, list[dict]]:
     # A read-only transaction captures the same SQLite snapshot across every table, including WAL data.
     db = sqlite3.connect(source.path.as_uri() + '?mode=ro', uri=True)
     db.row_factory = sqlite3.Row
@@ -156,10 +162,12 @@ def sqlite_rows(source: Source, limit: int) -> dict[str, list[dict]]:
         db.execute('BEGIN')
         names = {row[0] for row in db.execute("SELECT name FROM sqlite_master WHERE type='table'")}
         output = {}
-        for name in ('proposals', 'proposal_evaluations', 'fitness_records', 'generation_summaries', 'evidence_holds'):
+        for name in ('proposals', 'proposal_evaluations', 'fitness_records', 'generation_summaries', 'evidence_holds', *extra_tables):
             if name not in names:
                 continue
-            rows = [dict(row) for row in db.execute(f'SELECT * FROM {name} LIMIT ?', (limit + 1,))]
+            quoted = '"' + name.replace('"', '""') + '"'
+            ordering = ' ORDER BY rowid' if name in extra_tables else ''
+            rows = [dict(row) for row in db.execute(f'SELECT * FROM {quoted}{ordering} LIMIT ?', (limit + 1,))]
             if len(rows) > limit:
                 raise ValueError('Advisor snapshot exceeds the configured record budget')
             output[name] = rows

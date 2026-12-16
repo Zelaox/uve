@@ -1,0 +1,17 @@
+{
+  "schema_version": "lab_databases_hardcode_audit.v1",
+  "allow_path_prefixes": [
+    "config/lab_databases",
+    "docs/plans/lab_unified_databases",
+    "scripts/debug/inventory_lab_databases",
+    "scripts/debug/migrate_lab_databases",
+    "scripts/debug/remove_lab_database",
+    "scripts/debug/run_lab_databases_meta_gate",
+    "scripts/debug/seed_lab_databases_migration_fixture",
+    "scripts/debug/relayout_lab_databases_flat",
+    "scripts/debug/fixtures/",
+    "scripts/debug/audit_lab_database_hardcode",
+    "mcp_server/lab_databases/",
+    "tests/test_lab_databases"
+  ]
+}

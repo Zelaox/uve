@@ -1,0 +1,27 @@
+{
+  "schema_version": "lab_databases_hint_templates.v1",
+  "layout_valid": {
+    "en": "Lab database catalog resolver and WAL layout probes passed."
+  },
+  "LAB_DB_UNOPENABLE": {
+    "en": "SQLite database could not be opened for system_id={system_id} at expected path."
+  },
+  "LAB_DB_WAL_ORPHAN": {
+    "en": "Orphan WAL/SHM siblings remain at legacy path for system_id={system_id}."
+  },
+  "LAB_DB_CATALOG_DRIFT": {
+    "en": "On-disk SQLite inventory does not match lab_databases manifest."
+  },
+  "LAB_DB_RESOLVER_MISMATCH": {
+    "en": "Resolver path does not match migration_state policy for system_id={system_id}."
+  },
+  "LAB_DB_MIGRATION_STATE_INVALID": {
+    "en": "migration_state is inconsistent with on-disk layout for system_id={system_id}."
+  },
+  "NEAT_TEM_DB": {
+    "en": "NEAT timeline could not read TEM sqlite; see catalog system_id training_experience."
+  },
+  "NEAT_LEARNING_DB": {
+    "en": "NEAT/Hex timeline could not read learning sqlite; see catalog system_id hex_editor_learning."
+  }
+}

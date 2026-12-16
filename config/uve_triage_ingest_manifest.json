@@ -1,9 +1,33 @@
 {
   "schema_version": "uve_triage_ingest.v1",
   "projection_revision": 3,
-  "advisor_generation_summary_fields": ["generation", "strategy_count", "fitness_row_count", "evaluation_ids", "top_strategies", "updated_at"],
-  "advisor_evaluation_projection_fields": ["variant_id", "scenario_id", "proposal_outcome", "probe_run_id", "gate_ref", "gate_sha256", "probe_sha256", "runner_sha256", "requirement_ids"],
-  "hold_failure_statuses": ["failed", "fail", "TRIAGE_FAIL", "error", "rejected", "blocked"],
+  "advisor_generation_summary_fields": [
+    "generation",
+    "strategy_count",
+    "fitness_row_count",
+    "evaluation_ids",
+    "top_strategies",
+    "updated_at"
+  ],
+  "advisor_evaluation_projection_fields": [
+    "variant_id",
+    "scenario_id",
+    "proposal_outcome",
+    "probe_run_id",
+    "gate_ref",
+    "gate_sha256",
+    "probe_sha256",
+    "runner_sha256",
+    "requirement_ids"
+  ],
+  "hold_failure_statuses": [
+    "failed",
+    "fail",
+    "TRIAGE_FAIL",
+    "error",
+    "rejected",
+    "blocked"
+  ],
   "max_source_bytes": 67108864,
   "inventory_output_ref": "config/lab_uve_report_output_root.json",
   "excluded_project_ids": [
@@ -23,9 +47,16 @@
   "bridge_ref": "config/lab_uve_triage_bridge_manifest.json",
   "engine_binding_ref": "config/lab_uve_engine_binding.json",
   "engine_triage_policy_ref": "config/engine_triage_policy.json",
-  "engine_diagnostic_rule_groups": ["rules", "runtime_signal_rules"],
-  "engine_diagnostic_additional_codes": ["build.stale_artifact"],
-  "engine_diagnostic_prefixes": ["schema."],
+  "engine_diagnostic_rule_groups": [
+    "rules",
+    "runtime_signal_rules"
+  ],
+  "engine_diagnostic_additional_codes": [
+    "build.stale_artifact"
+  ],
+  "engine_diagnostic_prefixes": [
+    "schema."
+  ],
   "uve_log_root_ref_in_pipeline": "config/uve/uve_log_root.json",
   "advisor_policy_ref_in_pipeline": "config/uve/uve_test_expansion_advisor_policy.json",
   "advisor_storage_ref_in_pipeline": "config/uve/uve_evolution_storage_policy.json",
@@ -40,12 +71,30 @@
   ],
   "routes": [
     {
+      "source_type": "training_curriculum_report",
+      "root_kind": "lab",
+      "glob": "logs/debug/stage_completion/*/stage_completion_*.json",
+      "normalizer": "session",
+      "run_kind": "triage_session",
+      "project_id": "ai_lab_training",
+      "tier": "derived"
+    },
+    {
       "source_type": "lab_triage_session_json",
       "root_kind": "lab",
       "glob": "logs/debug/triage_*.json",
       "normalizer": "session",
       "run_kind": "triage_session",
       "project_id": "ai_lab",
+      "tier": "derived"
+    },
+    {
+      "source_type": "lab_prq_plan_evidence",
+      "root_kind": "lab",
+      "glob": "docs/plans/**/evidence/*.json",
+      "normalizer": "session",
+      "run_kind": "prq_evidence",
+      "project_id": "lab_prq",
       "tier": "derived"
     },
     {
@@ -137,6 +186,17 @@
       "run_kind": "advisor",
       "project_binding": "engine",
       "tier": "derived"
+    },
+    {
+      "source_type": "native_fractal_discovery_export",
+      "root_kind": "lab",
+      "glob": "logs/uve/discovery-spool/*.json",
+      "normalizer": "session",
+      "run_kind": "triage_session",
+      "project_id": "ai_lab",
+      "tier": "derived",
+      "required_schema": "uve_fractal_discovery_export.v1",
+      "require_native_project": true
     }
   ]
 }

@@ -23,13 +23,20 @@ def load_storage_policy(pipeline_root: Path) -> dict[str, Any]:
 def load_schema_sql(pipeline_root: Path) -> str:
     policy = load_storage_policy(pipeline_root)
     ref = policy["schema_sql_ref"]
-    return (pipeline_root / ref).read_text(encoding="utf-8")
+    source = (pipeline_root / ref).read_text(encoding="utf-8")
+    if "discovery_outbox_schema_ref" in policy:
+        source += "\n" + (pipeline_root / policy["discovery_outbox_schema_ref"]).read_text(encoding="utf-8")
+    return source
 
 
 def open_store(lab_root: Path, pipeline_root: Path, *, readonly: bool = False) -> tuple[sqlite3.Connection, Path]:
     policy = load_storage_policy(pipeline_root)
-    rel = policy["database_relative_from_lab"]
-    db_path = (lab_root / rel).resolve()
+    system_id = policy.get("lab_databases_system_id")
+    if not system_id:
+        raise KeyError("uve_evolution_storage_policy lab_databases_system_id required")
+    from mcp_server.lab_databases.resolver import resolve_path
+
+    db_path = resolve_path(str(system_id), root=lab_root, purpose="writer" if not readonly else "reader")
     timeout = policy["busy_timeout_ms"] / 1000
     if readonly:
         return sqlite3.connect(db_path.as_uri() + "?mode=ro", uri=True, timeout=timeout), db_path
@@ -51,7 +58,7 @@ def integrity_check(conn: sqlite3.Connection) -> bool:
     return bool(row and row[0] == "ok")
 
 
-def upsert_proposal(conn: sqlite3.Connection, record: dict[str, Any], *, transition: bool = False) -> bool:
+def upsert_proposal(conn: sqlite3.Connection, record: dict[str, Any], *, transition: bool = False, discovery_config=None) -> bool:
     proposal_id = str(record["proposal_id"])
     update = """
         status=excluded.status, proposal_outcome=excluded.proposal_outcome,
@@ -64,7 +71,7 @@ def upsert_proposal(conn: sqlite3.Connection, record: dict[str, Any], *, transit
               AND json_remove(proposals.record_json, '$.created_at') !=
                   json_remove(excluded.record_json, '$.created_at')
         """
-    return bool(conn.execute(
+    changed = bool(conn.execute(
         """
         INSERT INTO proposals (proposal_id, parent_scenario, strategy_id, status,
                                proposal_outcome, gap_confidence, record_json, updated_at)
@@ -82,6 +89,11 @@ def upsert_proposal(conn: sqlite3.Connection, record: dict[str, Any], *, transit
             _utc_now(),
         ),
     ).rowcount)
+
+    if changed and not transition and discovery_config is not None:
+        from .uve_fractal_producers import append_advisor_outbox
+        append_advisor_outbox(conn, discovery_config, record)
+    return changed
 
 
 def count_proposals(conn: sqlite3.Connection) -> int:

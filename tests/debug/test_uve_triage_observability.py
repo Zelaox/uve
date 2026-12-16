@@ -39,6 +39,9 @@ def lab(tmp_path):
     (tmp_path / 'config/uve').mkdir(parents=True)
     for source in (ROOT / 'config').glob('uve_triage*'):
         shutil.copyfile(source, tmp_path / 'config' / source.name)
+    for pattern in ('uve_fractal_discovery_*.json', 'lab_databases*.json'):
+        for source in (ROOT / 'config').glob(pattern):
+            shutil.copyfile(source, tmp_path / 'config' / source.name)
     for source in (ROOT / 'config').glob('uve_storage*'):
         shutil.copyfile(source, tmp_path / 'config' / source.name)
     for source in (ROOT / 'config').glob('lab_uve_*.json'):
@@ -111,13 +114,10 @@ def bundle_gate(tmp_path):
     spec = config.policy('ingest_ref')
     binding = config.policy('lab_binding_ref')
     proof = config.policy('proof_ref')
-    from mcp_server.diagnostics.lab_uve_incident_bundle import build_incident_bundle, write_incident_bundle
-    fixture_run = tmp_path / 'bundle-source.json'
-    fixture_run.write_text(json.dumps({'plan_slug': 'isolated-observability-fixture', 'failure_reason': 'CODEGEN_STALL'}), encoding='utf-8')
-    bundle_document = build_incident_bundle(repo_root=ROOT, run_path=fixture_run)
-    bundle = write_incident_bundle(repo_root=ROOT, bundle=bundle_document)['bundle_path']
+    bundle = next(discover(config, spec, ['lab_incident_bundle'])).path
     config = StoreConfig(config.root, {**config.spec, 'database_relative_from_lab':
-                         (tmp_path / 'proof.sqlite').relative_to(ROOT).as_posix()})
+                         (tmp_path / 'proof.sqlite').relative_to(ROOT).as_posix(),
+                         'database_binding': {'kind': 'isolated_fixture', 'root_relative': tmp_path.relative_to(ROOT).as_posix()}})
     env = {**os.environ, binding['lab_root_env_key']: str(ROOT), binding['bundle_validate_env_key']: str(bundle)}
     from scripts.uve.verify_observability import unobserved_directories
 
@@ -311,7 +311,8 @@ def test_s6_engine_entry_indexes_and_keeps_exit_contract(tmp_path):
     config = load_config(ROOT)
     ref = tmp_path / 'storage.json'
     ref.write_text(json.dumps({**config.spec, 'database_relative_from_lab':
-                               (tmp_path / 'engine.sqlite').relative_to(ROOT).as_posix()}), encoding='utf-8')
+                               (tmp_path / 'engine.sqlite').relative_to(ROOT).as_posix(),
+                               'database_binding': {'kind': 'isolated_fixture', 'root_relative': tmp_path.relative_to(ROOT).as_posix()}}), encoding='utf-8')
     env = {**os.environ, config.spec['db_manifest_override_env']: str(ref)}
     cmd = [sys.executable, '-B', str(ROOT / 'scripts/debug/triage_engine_session.py'), '--no-expansion-enrichment', '--index']
     for _ in range(2):
@@ -347,7 +348,7 @@ def test_s6_uve_gate_entry_can_mirror_saved_receipts(bundle_gate, tmp_path):
 
 
 def test_s7_documented_observability_commands():
-    docs = (ROOT / 'docs/triage-observability.md').read_text(encoding='utf-8')
+    docs = (ROOT / 'docs/runbooks/uve_triage_observability.md').read_text(encoding='utf-8')
     for module in ('uve_triage_ingest', 'uve_triage_query'):
         assert f'mcp_server.diagnostics.{module}' in docs
         command = [sys.executable, '-B', '-m', f'mcp_server.diagnostics.{module}', '--help']
@@ -415,7 +416,7 @@ def test_s9_lifecycle_manifest_is_closed_and_default_disabled(lab):
 def _scratch(lab, policy):
     from datetime import timedelta, datetime, timezone
 
-    rel = policy['scope']['roots'][0]['relative']
+    rel = next(row['relative'] for row in policy['scope']['roots'] if row['data_class_ref'] == 'temp_ephemeral')
     folder = lab.path(rel)
     folder.mkdir(parents=True, exist_ok=True)
     artifact = folder / 'generated.scratch'
@@ -459,7 +460,9 @@ def test_s10_scan_protects_lease_during_grace_and_denies_excluded_paths(lab):
     with open_store(lab) as db, transaction(db):
         result = audit_scan(db, lab, policy, digest, 'operator', now)
         assert result['bytes_reclaimable'] == artifact.stat().st_size
-        assert result['protected_count'] == 1
+        other_protected=db.execute("SELECT COUNT(*) FROM cleanup_candidates WHERE cleanup_run_id=? AND decision='protect' AND uri_relative NOT LIKE ?",
+                                   (result['cleanup_run_id'],rel+'/%')).fetchone()[0]
+        assert result['protected_count'] == 1 + other_protected
 
 
 def test_s10_active_manifest_reference_and_unknown_class_fail_closed(lab):
@@ -475,7 +478,8 @@ def test_s10_active_manifest_reference_and_unknown_class_fail_closed(lab):
     with open_store(lab) as db, transaction(db):
         inventory = audit_scan(db, lab, policy, digest, 'operator', datetime.now(timezone.utc))
         assert not inventory['aborted'] and inventory['bytes_reclaimable'] == 0
-        row = db.execute('SELECT * FROM cleanup_candidates WHERE cleanup_run_id=?', (inventory['cleanup_run_id'],)).fetchone()
+        row = db.execute('SELECT * FROM cleanup_candidates WHERE cleanup_run_id=? AND uri_relative=?',
+                         (inventory['cleanup_run_id'],artifact.relative_to(lab.root).as_posix())).fetchone()
         assert row['reference_count'] == 1 and row['decision'] == 'protect'
     reference.unlink()
     (artifact.parent / 'unknown.payload').write_bytes(b'unknown fixture class')
@@ -627,7 +631,8 @@ def test_s12_real_independent_gate_can_purge_only_the_reviewed_fixture(tmp_path)
     config = load_config(ROOT)
     policy, _ = policies(config)
     fixture = tmp_path.relative_to(ROOT).as_posix()
-    scope = {**policy['scope'], 'roots': [{**policy['scope']['roots'][0], 'relative': fixture + '/scratch'}],
+    scratch_route = next(row for row in policy['scope']['roots'] if row['data_class_ref'] == 'temp_ephemeral')
+    scope = {**policy['scope'], 'roots': [{**scratch_route, 'relative': fixture + '/scratch'}],
              'permanent_root_prefixes': ['engine', 'config']}
     retention = {**policy['policy'], 'durations_days': {**policy['policy']['durations_days'], 'quarantine_hold': 0}}
     verification = {**policy['verification'], 'request_output_relative': fixture}
@@ -636,7 +641,8 @@ def test_s12_real_independent_gate_can_purge_only_the_reviewed_fixture(tmp_path)
                                     'verification_ref': write('verification', verification),
                                     'quarantine_relative': fixture + '/quarantine'})
     override = write('storage', {**config.spec, 'storage_lifecycle_ref': lifecycle,
-                                   'database_relative_from_lab': fixture + '/storage.sqlite'})
+                                   'database_relative_from_lab': fixture + '/storage.sqlite',
+                                   'database_binding': {'kind': 'isolated_fixture', 'root_relative': fixture}})
     with pytest.MonkeyPatch.context() as patch:
         patch.setenv(config.spec['db_manifest_override_env'], str(ROOT / override))
         config = load_config(ROOT)
@@ -715,7 +721,9 @@ def test_s13_codegen_burst_keeps_all_scratch_protected(lab, monkeypatch):
             assert ready.wait(10)
             with open_store(lab) as db, transaction(db):
                 scan = audit_scan(db, lab, policy, digest, 'operator', datetime.now(timezone.utc))
-                assert not scan['aborted'] and scan['bytes_reclaimable'] == 0 and scan['protected_count'] == 65
+                other_protected=db.execute("SELECT COUNT(*) FROM cleanup_candidates WHERE cleanup_run_id=? AND decision='protect' AND uri_relative NOT LIKE ?",
+                                           (scan['cleanup_run_id'],artifact.parent.relative_to(lab.root).as_posix()+'/%')).fetchone()[0]
+                assert not scan['aborted'] and scan['bytes_reclaimable'] == 0 and scan['protected_count'] == 65 + other_protected
                 active = db.execute('SELECT * FROM active_run_leases').fetchone()
                 assert active['linked_run_id'] == 'fixture-codegen' and active['released_at'] is None
         finally:

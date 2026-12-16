@@ -151,13 +151,21 @@ def _index(db, config, spec, source, batch):
     revision = spec['projection_revision']
     previous = db.execute('SELECT projection_revision FROM indexed_sources WHERE source_type=? AND evidence_id=?',
                           (source_type, evidence_id)).fetchone()
-    if normalizer != 'advisor_sqlite' and previous and previous[0] == revision:
+    pending_discovery = db.execute("SELECT 1 FROM discovery_ingest_rejects r WHERE evidence_id=? AND disposition='pending' AND NOT EXISTS(SELECT 1 FROM events e WHERE e.event_id=r.event_id) LIMIT 1", (evidence_id,)).fetchone() if 'fractal_discovery_ref' in config.spec else None
+    if normalizer != 'advisor_sqlite' and previous and previous[0] == revision and not pending_discovery:
         return None, set(), 'unchanged'
     limit = spec['max_records_per_source']
     snapshot = None
     if normalizer == 'advisor_sqlite':
-        snapshot = sqlite_rows(source, limit)
+        advisor_policy = config.document(config.policy('lab_binding_ref')['training_pipeline_relative_from_repo'] + '/' + spec['advisor_storage_ref_in_pipeline'])
+        outbox_table = advisor_policy.get('discovery_outbox_table')
+        snapshot = sqlite_rows(source, limit, extra_tables=(outbox_table,) if outbox_table else ())
         document = {}
+        if outbox_table and snapshot.get(outbox_table):
+            telemetry = config.policy('fractal_discovery_ref')
+            document[telemetry['block_field']] = [json.loads(row['envelope_json']) for row in snapshot[outbox_table]]
+            document['source_stream_id'] = stable_id(advisor_policy['lab_databases_system_id'], source.relative)
+            document['watermark'] = stable_id(snapshot[outbox_table])
     elif normalizer in ('advisor_jsonl', 'jsonl'):
         entries = jsonl(raw, limit)
         snapshot = {'proposals': entries} if normalizer == 'advisor_jsonl' else None
@@ -182,6 +190,8 @@ def _index(db, config, spec, source, batch):
         correlation['probe_run_id'] = probe_link
     epoch = identifier(document.get('evidence_epoch')) or evidence_id
     correlation['evidence_epoch'] = epoch
+    if 'discovery_origin' in document:
+        correlation['discovery_origin'] = document['discovery_origin']
     if snapshot is not None:
         correlation['snapshot_sha256'] = stable_id(snapshot)
     run_id = stable_id(source_type, evidence_id, snapshot) if snapshot is not None else stable_id(source_type, evidence_id)
@@ -194,7 +204,7 @@ def _index(db, config, spec, source, batch):
                (project, spec['engine_binding_ref'] if route.get('project_binding') else spec['bridge_ref']))
     is_new = db.execute('INSERT OR IGNORE INTO runs VALUES(?,?,?,?,?,?,?,NULL)',
                         (run_id, project, kind, observed, observed, status, json_text(correlation))).rowcount
-    if not is_new and previous and previous[0] == revision:
+    if not is_new and previous and previous[0] == revision and not pending_discovery:
         return None, set(), 'unchanged'
     if not is_new:
         db.execute('UPDATE runs SET status=?,correlation_json=? WHERE run_id=?', (status, json_text(correlation), run_id))
@@ -238,6 +248,14 @@ def _index(db, config, spec, source, batch):
                    (probe_run, run_id, probe, status, identifier(document.get('failure_class')), None,
                     evidence_id, identifier(subject.get('identity_sha256')), None,
                     identifier(document.get('verdict')) or 'unknown'))
+    if 'fractal_discovery_ref' in config.spec:
+        from .uve_fractal_events import ingest_events
+        telemetry = config.policy('fractal_discovery_ref')
+        if telemetry['block_field'] in document:
+            discovery = ingest_events(db, config, document[telemetry['block_field']], run_id, evidence_id,
+                                      native_project=project, stream_id=document.get('source_stream_id'), watermark=document.get('watermark'))
+            correlation['discovery_ingest'] = discovery
+            db.execute('UPDATE runs SET correlation_json=? WHERE run_id=?', (json_text(correlation), run_id))
     db.execute('''INSERT INTO indexed_sources VALUES(?,?,?,?) ON CONFLICT(source_type,evidence_id) DO UPDATE SET
                   projection_revision=excluded.projection_revision''', (source_type, evidence_id, batch, revision))
     return run_id, fingerprints, 'indexed'
@@ -354,6 +372,10 @@ def ingest(config, *, batch_label, actor_class=None, source_types=None, selected
                                 WHERE COALESCE(summary_complete,0)=0''').fetchone()[0]
         inconsistent = db.execute('''SELECT COUNT(*) FROM runs r JOIN run_summaries s USING(run_id)
                                      WHERE r.project_id!=s.project_id''').fetchone()[0]
+        discovery_failures = [dict(row) for row in db.execute(
+            "SELECT run_id,correlation_json FROM runs WHERE json_extract(correlation_json,'$.discovery_ingest.rejected')>0 OR json_extract(correlation_json,'$.discovery_ingest.pending')>0") if row['run_id'] in runs]
+        if discovery_failures:
+            errors.append({'error_class':'DiscoveryCoverageGap','runs':[row['run_id'] for row in discovery_failures]})
         integrity = not errors and not missing and not inconsistent and not db.execute('PRAGMA foreign_key_check').fetchone()
         result = {'batch_id': batch, 'batch_label': batch_label, 'integrity_check_ok': bool(integrity),
                   'sources': len(sources), **counts, 'errors': errors, 'missing_summaries': missing,

@@ -1,0 +1,27 @@
+{
+  "schema_version": "lab_semantic_review_policy.v1",
+  "assignment_ref": "docs/plans/native_fractal_discovery_telemetry_20261211/evidence/release_completion_20261212/semantic_review_assignment.json",
+  "receipt_ref": "docs/plans/native_fractal_discovery_telemetry_20261211/evidence/release_completion_20261212/semantic_review_receipt.json",
+  "required_criteria": [
+    "intent_fidelity",
+    "project_and_scope_denominator",
+    "runtime_and_delivery_requirements",
+    "receipt_authority_and_ordering",
+    "candidate_and_time_binding",
+    "data_semantics_and_unsupported_limits"
+  ],
+  "input_refs": [
+    "docs/plans/native_fractal_discovery_telemetry_20261211/plan.MD",
+    "config/lab_release_contract.json",
+    "config/lab_release_semantic_review_policy.json",
+    "config/lab_uve_project_registry.json",
+    "config/uve_fractal_discovery_summary_policy.json",
+    "mcp_server/diagnostics/uve_fractal_release.py",
+    "mcp_server/diagnostics/uve_fractal_summary.py",
+    "tests/debug/test_uve_fractal_discovery.py",
+    "config/uve_fractal_discovery_verification_manifest.json",
+    "scripts/uve/verify_lab_release.py",
+    "docs/runbooks/uve_triage_observability.md",
+    "config/uve_triage_proof_manifest.json"
+  ]
+}

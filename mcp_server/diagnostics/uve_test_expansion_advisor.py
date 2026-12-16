@@ -157,6 +157,10 @@ def run_test_expansion_advisory(
     generation: int | None = None,
 ) -> dict[str, Any]:
     lab_root = lab_root.resolve()
+    from .uve_triage_store import load_config
+    discovery_config = load_config(lab_root)
+    if "fractal_discovery_ref" not in discovery_config.spec:
+        discovery_config = None
     binding = load_engine_binding(lab_root)
     engine_root = resolve_engine_root(lab_root, binding)
     pipeline = _pipeline_root(lab_root, binding)
@@ -168,6 +172,15 @@ def run_test_expansion_advisory(
         or "config/uve/expansion/scenario_expansion_hints.json"
     )
     scenario_hints = (_load_json(hints_path).get("hints") or {}) if hints_path.is_file() else {}
+    overlay_rel = "config/lab_databases_uve_expansion_hints_overlay.json"
+    overlay_path = lab_root / overlay_rel
+    if overlay_path.is_file():
+        from mcp_server.lab_databases.hints import merge_expansion_hints
+
+        scenario_hints = merge_expansion_hints(
+            {"hints": scenario_hints},
+            _load_json(overlay_path),
+        ).get("hints") or {}
 
     manifest = _load_json(
         engine_root / str(binding.get("verification_manifest_relative_from_engine") or "config/uve/verification_manifest.json")
@@ -255,7 +268,7 @@ def run_test_expansion_advisory(
                 "created_at": _utc_now(),
             }
             _validate_proposal_shape(record)
-            if upsert_proposal(conn, record):
+            if upsert_proposal(conn, record, discovery_config=discovery_config):
                 changed_proposals.append(record)
             saved = conn.execute("SELECT record_json FROM proposals WHERE proposal_id=?", (record["proposal_id"],)).fetchone()
             all_proposals.append(json.loads(saved[0]))

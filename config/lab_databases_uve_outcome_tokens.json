@@ -1,0 +1,6 @@
+{
+  "schema_version": "lab_databases_uve_outcome_tokens.v1",
+  "LAB_DATABASES_LAYOUT_VALID": {
+    "description_ref": "config/lab_databases_hint_templates.json#layout_valid"
+  }
+}

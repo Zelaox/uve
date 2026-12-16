@@ -1,0 +1,12 @@
+{
+  "schema_version": "uve_fractal_discovery_repair_strategy.v1",
+  "strategy_id": "verification_scenario",
+  "observation_selector": "unregistered_code",
+  "operation_kind": "verification_scenario",
+  "requires_policy_flag": "generate_scenarios_for_unregistered",
+  "template_ref": "config/uve_fractal_discovery_scenario_template.json",
+  "output_dir_ref": "tests/debug/generated",
+  "test_name_prefix": "test_l_generated_",
+  "template_placeholders": ["test_name", "anchor_literal", "code_literal", "catalog_literal", "container_literal"],
+  "suppress_record_field": "scenario_emitted"
+}

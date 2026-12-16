@@ -1,0 +1,11 @@
+{
+  "schema_version": "lab_databases_uve_meta.v1",
+  "expected_path_policy_ref": "config/lab_databases_expected_path_policy.json",
+  "outcome_token_ref": "config/lab_databases_uve_outcome_tokens.json#LAB_DATABASES_LAYOUT_VALID",
+  "gates": [
+    {"gate_id": "lab_databases_resolver_contract", "probe_module_ref": "mcp_server.lab_databases.probes:resolver_contract"},
+    {"gate_id": "lab_databases_wal_orphan_audit", "probe_module_ref": "mcp_server.lab_databases.probes:wal_orphan_audit"},
+    {"gate_id": "lab_databases_manifest_reconcile", "probe_module_ref": "mcp_server.lab_databases.probes:manifest_reconcile"},
+    {"gate_id": "lab_databases_layout_flat_contract", "probe_module_ref": "mcp_server.lab_databases.probes:layout_flat_contract"}
+  ]
+}

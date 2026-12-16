@@ -9,6 +9,7 @@ import shutil
 PRIVATE_PARTS = {'protrainer', 'deep_protrainer_comments', 'deep_protrainer_video'}
 EXCLUDED_DIRS = {'logs', 'artifacts', '__pycache__', '.git', '.pytest_cache'}
 DROP = object()
+PUBLIC_LAB_UVE_JSON = frozenset({'config/lab_uve_project_registry.json'})
 
 def public_manifest(value, baseline=None):
     if isinstance(value, dict):
@@ -62,7 +63,10 @@ def export(candidate: Path, lab: Path, destination: Path) -> dict:
         ref = relative.as_posix()
         if ref.startswith('config/uve/profiles/'):
             return
-        if (ref.startswith('config/uve/targets/') or (ref.startswith('config/lab_uve_') and relative.suffix == '.json')) and ref not in published:
+        if (
+            ref.startswith('config/uve/targets/')
+            or (ref.startswith('config/lab_uve_') and relative.suffix == '.json' and ref not in PUBLIC_LAB_UVE_JSON)
+        ) and ref not in published:
             return
         target = (destination / relative).resolve()
         if not target.is_relative_to(destination):
@@ -118,16 +122,38 @@ def export(candidate: Path, lab: Path, destination: Path) -> dict:
         target.parent.mkdir(parents=True, exist_ok=True)
         if not target.exists():
             target.write_text('"""Standalone UVE/TRIAGE support namespace."""\n', encoding='utf-8')
-    for name in ('triage_incident_bundle.py', 'triage_turn.py', 'triage_engine_session.py', 'validate_lab_uve_incident_bundle.py', 'validate_engine_uve.py', 'inventory_uve_triage_sources.py'):
+    for name in (
+        'triage_incident_bundle.py', 'triage_turn.py', 'triage_engine_session.py',
+        'validate_lab_uve_incident_bundle.py', 'validate_engine_uve.py', 'inventory_uve_triage_sources.py',
+        'collect_uve_discovery_metrics.py', 'migrate_fractal_discovery.py', 'backfill_fractal_discovery.py',
+        'emit_flow_discovery.py',
+    ):
         source = lab / 'scripts/debug' / name
         copy(source, source.relative_to(lab))
-    for pattern in ('lab_uve_*.json', 'uve_triage*.json', 'uve_storage*.json'):
+    for pattern in ('lab_uve_*.json', 'uve_triage*.json', 'uve_storage*.json', 'uve_fractal_*.json'):
+        for source in sorted((lab / 'config').glob(pattern)):
+            copy(source, source.relative_to(lab))
+    for subdir in (
+        'uve_fractal_discovery_adapters',
+        'uve_fractal_discovery_hypothesis_generators',
+        'uve_fractal_discovery_repair_strategies',
+    ):
+        source_dir = lab / 'config' / subdir
+        if source_dir.is_dir():
+            for source in sorted(source_dir.glob('*.json')):
+                copy(source, source.relative_to(lab))
+    for pattern in ('lab_databases*.json', 'lab_release*.json'):
         for source in sorted((lab / 'config').glob(pattern)):
             copy(source, source.relative_to(lab))
     for source in sorted((lab / 'scripts/uve').glob('*')):
         if source.suffix in ('.py', '.ps1'):
             copy(source, source.relative_to(lab))
-    for relative in ('config/engine_triage_policy.json', 'config/engine_triage_session_report.json', 'config/uve/uve_triage_storage_schema.sql'):
+    for relative in (
+        'config/engine_triage_policy.json',
+        'config/engine_triage_session_report.json',
+        'config/uve/uve_triage_storage_schema.sql',
+        'config/lab_uve_project_registry.json',
+    ):
         source = lab / relative
         if source.is_file():
             copy(source, relative)
@@ -169,9 +195,14 @@ def export(candidate: Path, lab: Path, destination: Path) -> dict:
         cleaned = public_manifest(json.loads(path.read_text(encoding='utf-8')), baseline)
         if cleaned is not DROP:
             path.write_text(json.dumps(cleaned, indent=2) + '\n', encoding='utf-8')
-    for relative in ('tests/debug/test_lab_uve_incident_bundle.py', 'tests/debug/test_lab_uve_bridge_manifest.py', 'tests/debug/test_incident_triage_contract.py', 'tests/debug/test_uve_triage_observability.py'):
-        if not (destination / relative).exists():
-            copy(lab / relative, relative)
+    for relative in (
+        'tests/debug/test_lab_uve_incident_bundle.py', 'tests/debug/test_lab_uve_bridge_manifest.py',
+        'tests/debug/test_incident_triage_contract.py', 'tests/debug/test_uve_triage_observability.py',
+        'tests/debug/test_uve_fractal_discovery.py',
+    ):
+        source = lab / relative
+        if source.is_file():
+            copy(source, relative)
     return {'copied_files': sorted(set(copied)), 'copied_count': len(set(copied)), 'excluded': ['live logs, receipts and databases', 'application-specific ProTrainer trees', 'models, datasets and user files', 'dashboard-dependent AI Lab reducers']}
 
 def main():

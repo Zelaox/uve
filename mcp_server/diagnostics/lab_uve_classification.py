@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import json
 from pathlib import Path
 from typing import Any, Iterable
 
@@ -105,6 +106,13 @@ def primary_finding_code(findings: list[dict[str, str]], *, repo_root: Path) -> 
 def map_lab_finding(repo_root: Path, finding_code: str) -> dict[str, Any]:
     bridge = load_bridge_manifest(repo_root)
     cmap = load_ref(repo_root, bridge["classification_map_ref"])
+    if bridge.get("meta_hints_bundle_ref"):
+        try:
+            from mcp_server.lab_databases.hints import classification_map_with_overlays
+
+            cmap = classification_map_with_overlays(repo_root, cmap)
+        except (OSError, ValueError, KeyError, json.JSONDecodeError):
+            pass
     for row in cmap.get("mappings") or []:
         if row.get("lab_finding_code") == finding_code:
             return dict(row)
@@ -117,6 +125,13 @@ def map_lab_finding(repo_root: Path, finding_code: str) -> dict[str, Any]:
 def recommended_steps(repo_root: Path, step_ids: list[str]) -> list[dict[str, Any]]:
     bridge = load_bridge_manifest(repo_root)
     catalog = load_ref(repo_root, bridge["next_step_catalog_ref"])
+    if bridge.get("meta_hints_bundle_ref"):
+        try:
+            from mcp_server.lab_databases.hints import next_step_catalog_with_overlays
+
+            catalog = next_step_catalog_with_overlays(repo_root, catalog)
+        except (OSError, ValueError, KeyError, json.JSONDecodeError):
+            pass
     by_id = {str(s.get("step_id")): s for s in catalog.get("steps") or []}
     out: list[dict[str, Any]] = []
     for sid in step_ids:

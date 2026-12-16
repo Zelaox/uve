@@ -1,0 +1,283 @@
+{
+  "schema_version": "uve_fractal_discovery_emit.v1",
+  "envelope_schema": "uve_fractal_event.v1",
+  "required_fields": [
+    "schema_version",
+    "event_id",
+    "event_type",
+    "producer_ref",
+    "producer_version",
+    "native_event_id",
+    "source_system_id",
+    "project_id",
+    "session_id",
+    "occurred_at",
+    "maturity",
+    "payload"
+  ],
+  "event_fields": {
+    "session_opened": [
+      "session_id",
+      "subject_hash",
+      "config_hash",
+      "policy_hash",
+      "environment",
+      "expected_producers"
+    ],
+    "candidate_generated": [
+      "generation_id",
+      "candidate_id",
+      "candidate_kind",
+      "identity_hash",
+      "identity_version",
+      "attempt_id",
+      "candidate_origin"
+    ],
+    "node_created": [
+      "node_id",
+      "question",
+      "parent_node_id",
+      "discriminator_ref"
+    ],
+    "node_transition": [
+      "node_id",
+      "from_state",
+      "to_state",
+      "reason_ref"
+    ],
+    "edge_created": [
+      "edge_id",
+      "from_node_id",
+      "to_node_id",
+      "edge_kind"
+    ],
+    "hypothesis_created": [
+      "hypothesis_id",
+      "node_id",
+      "statement",
+      "criterion_ref"
+    ],
+    "hypothesis_transition": [
+      "hypothesis_id",
+      "from_state",
+      "to_state",
+      "reason_ref"
+    ],
+    "branch_pruned": [
+      "node_id",
+      "reason_code",
+      "policy_ref",
+      "uncertainty_ref"
+    ],
+    "lineage_created": [
+      "parent_generation_id",
+      "child_generation_id",
+      "relation_kind"
+    ],
+    "cross_project_discovery": [
+      "discovery_id",
+      "node_id",
+      "members",
+      "claim_ref"
+    ],
+    "coverage_closed": [
+      "expected_events",
+      "watermark",
+      "capabilities"
+    ],
+    "emergence_assessed": [
+      "assessment_id",
+      "discovery_id",
+      "criterion_ref",
+      "history_universe_ref",
+      "coverage_ref",
+      "supporting_refs",
+      "contradicting_refs"
+    ],
+    "repair_verified": [
+      "candidate_id",
+      "finding_fingerprint",
+      "proof"
+    ]
+  },
+  "idempotency_fields": [
+    "schema_version",
+    "producer_ref",
+    "producer_version",
+    "source_system_id",
+    "native_event_id"
+  ],
+  "producers": {
+    "training_curriculum": {
+      "source_system_id": "training_curriculum_report",
+      "project_id": "ai_lab_training",
+      "event_types": ["session_opened", "node_created", "hypothesis_created", "coverage_closed"],
+      "capabilities": ["nodes", "hypotheses"],
+      "diagnostic_environment": "curriculum_diagnostic",
+      "root_question": "What evidence supports or blocks this curriculum action?",
+      "root_discriminator_ref": "curriculum_readiness",
+      "finding_question_template": "What evidence resolves {code}?",
+      "hypothesis_template": "Evidence is incomplete for {code}",
+      "record_fields": ["curriculum_diagnostics"],
+      "children_field": "subquestions",
+      "coverage_field": "diagnostic_coverage_complete",
+      "supported_versions": ["1"]
+    },
+    "engine_session": {
+      "source_system_id": "engine_triage_session_report",
+      "project_binding_ref": "config/lab_uve_engine_binding.json",
+      "event_types": [
+        "session_opened",
+        "candidate_generated",
+        "node_created",
+        "node_transition",
+        "edge_created",
+        "hypothesis_created",
+        "hypothesis_transition",
+        "branch_pruned",
+        "lineage_created",
+        "cross_project_discovery",
+        "coverage_closed",
+        "emergence_assessed",
+        "repair_verified"
+      ],
+      "capabilities": [
+        "nodes",
+        "hypotheses"
+      ],
+      "diagnostic_environment": "diagnostic_capture",
+      "root_question": "Which scoped observations require further investigation?",
+      "root_discriminator_ref": "inspect_original_scoped_observations",
+      "finding_question_template": "Does diagnostic {code} apply to the observed subject?",
+      "hypothesis_template": "Diagnostic {code} explains the scoped observation",
+      "record_fields": [
+        "lab_findings",
+        "runtime_triage.findings"
+      ],
+      "supported_versions": [
+        "1"
+      ]
+    },
+    "lab_session": {
+      "source_system_id": "lab_triage_session_json",
+      "project_registry_bound": true,
+      "event_types": [
+        "session_opened",
+        "candidate_generated",
+        "node_created",
+        "node_transition",
+        "edge_created",
+        "hypothesis_created",
+        "hypothesis_transition",
+        "branch_pruned",
+        "lineage_created",
+        "cross_project_discovery",
+        "coverage_closed",
+        "emergence_assessed",
+        "repair_verified"
+      ],
+      "capabilities": [
+        "nodes",
+        "hypotheses"
+      ],
+      "diagnostic_environment": "diagnostic_capture",
+      "root_question": "Which scoped observations require further investigation?",
+      "root_discriminator_ref": "inspect_original_scoped_observations",
+      "finding_question_template": "Does diagnostic {code} apply to the observed subject?",
+      "hypothesis_template": "Diagnostic {code} explains the scoped observation",
+      "project_id": "ai_lab",
+      "record_fields": [
+        "findings",
+        "issues",
+        "failure_modes"
+      ],
+      "supported_versions": [
+        "1"
+      ]
+    },
+    "advisor": {
+      "source_system_id": "uve_evolution_advisor",
+      "project_binding_ref": "config/lab_uve_engine_binding.json",
+      "event_types": [
+        "session_opened",
+        "candidate_generated",
+        "lineage_created",
+        "coverage_closed"
+      ],
+      "capabilities": [
+        "candidates"
+      ],
+      "diagnostic_environment": "diagnostic_capture",
+      "root_question": "Which scoped observations require further investigation?",
+      "root_discriminator_ref": "inspect_original_scoped_observations",
+      "finding_question_template": "Does diagnostic {code} apply to the observed subject?",
+      "hypothesis_template": "Diagnostic {code} explains the scoped observation",
+      "candidate_identity_fields": [
+        "proposal_id",
+        "parent_scenario",
+        "strategy_id",
+        "generation",
+        "variant_id"
+      ],
+      "candidate_identity_version": "advisor_proposal_identity.v1",
+      "supported_versions": [
+        "1"
+      ]
+    },
+    "deep_flow": {
+      "source_system_id": "uve_flow_triage_projection",
+      "native_project_bound": true,
+      "event_types": [
+        "session_opened",
+        "node_created",
+        "edge_created",
+        "node_transition",
+        "coverage_closed"
+      ],
+      "capabilities": [
+        "nodes"
+      ],
+      "diagnostic_environment": "diagnostic_capture",
+      "root_question": "Which scoped observations require further investigation?",
+      "root_discriminator_ref": "inspect_original_scoped_observations",
+      "finding_question_template": "Does diagnostic {code} apply to the observed subject?",
+      "hypothesis_template": "Diagnostic {code} explains the scoped observation",
+      "supported_versions": [
+        "1"
+      ]
+    },
+    "notepad_md": {
+      "source_system_id": "notepad_md_candidate",
+      "project_binding_ref": "config/lab_uve_notepad_md_binding.json",
+      "event_types": [
+        "session_opened",
+        "candidate_generated",
+        "node_created",
+        "node_transition",
+        "edge_created",
+        "hypothesis_created",
+        "coverage_closed"
+      ],
+      "capabilities": [
+        "nodes",
+        "hypotheses",
+        "generative_recursion"
+      ],
+      "diagnostic_environment": "diagnostic_capture",
+      "root_question": "Which observations in this notepad candidate are outside the registered taxonomy?",
+      "root_discriminator_ref": "inspect_original_scoped_observations",
+      "finding_question_template": "Does diagnostic {code} apply to the observed subject?",
+      "hypothesis_template": "Diagnostic {code} explains the scoped observation",
+      "record_fields": [
+        "notepad_observations"
+      ],
+      "children_field": "subquestions",
+      "supported_versions": [
+        "1"
+      ]
+    }
+  },
+  "advisor_producer_ref": "advisor",
+  "event_budget_ref": "config/uve_triage_ingest_manifest.json#max_records_per_source",
+  "generation_attempt_scope": "one candidate output per session and native_attempt_id; multi-output producers must supply stable output-attempt identities"
+}

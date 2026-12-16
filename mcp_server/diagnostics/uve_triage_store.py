@@ -30,6 +30,11 @@ def stable_id(*values) -> str:
     return sha256(json_text(values).encode('utf-8'))
 
 
+def discovery_session_id(producer_ref, source_run_id, subject_hash) -> str:
+    """One session identity for triage emission and generative discovery."""
+    return stable_id(producer_ref, source_run_id, subject_hash)
+
+
 def within(root: Path, relative: str | Path) -> Path:
     relative = Path(relative)
     if relative.is_absolute() or relative.drive or '..' in relative.parts:
@@ -64,6 +69,32 @@ class StoreConfig:
 
     @property
     def database(self) -> Path:
+        return self.database_path("writer")
+
+    def database_path(self, purpose="writer") -> Path:
+        system_id = self.spec.get('lab_databases_system_id')
+        if system_id:
+            from mcp_server.lab_databases.resolver import resolve_path, load_catalog
+
+            catalog = load_catalog(str(self.root))
+            protected = {self.path(relative) for row in catalog['systems']
+                         for relative in [row['canonical_database_relpath'], *row['legacy_compat_relpaths']]}
+            requested = self.path(self.spec['database_relative_from_lab'])
+            binding = self.spec.get('database_binding')
+            if binding is not None:
+                if binding.get('kind') != 'isolated_fixture':
+                    raise ValueError('Unsupported explicit database binding')
+                fixture_root = self.path(binding['root_relative'])
+                if fixture_root == self.root or not requested.is_relative_to(fixture_root) or requested == fixture_root:
+                    raise ValueError('Isolated database must be inside its explicit fixture root')
+                if requested in protected:
+                    raise ValueError('Isolated fixture cannot target a catalog database')
+                return requested
+            row = next(item for item in catalog['systems'] if item['system_id'] == system_id)
+            if requested not in {self.path(relative) for relative in
+                                 [row['canonical_database_relpath'], *row['legacy_compat_relpaths']]}:
+                raise ValueError('Non-catalog database path requires an explicit isolated fixture binding')
+            return resolve_path(str(system_id), root=self.root, purpose=purpose)
         return self.path(self.spec['database_relative_from_lab'])
 
 
@@ -103,11 +134,27 @@ def transaction(db: sqlite3.Connection):
         raise
 
 
+@contextmanager
+def _migration_transaction(db):
+    if not db.in_transaction:
+        with transaction(db):
+            yield db
+        return
+    db.execute('SAVEPOINT uve_schema_migration')
+    try:
+        yield db
+    except BaseException:
+        db.execute('ROLLBACK TO uve_schema_migration')
+        raise
+    finally:
+        db.execute('RELEASE uve_schema_migration')
+
+
 def migrate(db: sqlite3.Connection, config: StoreConfig) -> None:
     schema = config.path(config.spec['schema_sql_ref'])
     directory = config.path(config.spec['migration_dir_ref'])
     paths = [schema, *sorted(directory.glob(config.spec['migration_glob']))]
-    with transaction(db):
+    with _migration_transaction(db):
         db.execute('CREATE TABLE IF NOT EXISTS schema_migrations (migration_id TEXT PRIMARY KEY, '
                    'content_sha256 TEXT NOT NULL, applied_at TEXT NOT NULL)')
         applied = dict(db.execute('SELECT migration_id,content_sha256 FROM schema_migrations'))
@@ -128,7 +175,7 @@ def migrate(db: sqlite3.Connection, config: StoreConfig) -> None:
 @contextmanager
 def open_store(config: StoreConfig | None = None, *, readonly: bool = False):
     config = config or load_config()
-    path = config.database
+    path = config.database_path("reader" if readonly else "writer")
     if not readonly:
         path.parent.mkdir(parents=True, exist_ok=True)
     timeout = config.spec['busy_timeout_ms']

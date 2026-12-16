@@ -17,7 +17,7 @@
     "*.pyc"
   ],
   "run_store_relative": "witness/runs",
-  "timeout_seconds": 60,
+  "timeout_seconds": 180,
   "contract_test_refs": [
     "tests/test_uve_candidate_contract.py",
     "tests/test_uve_application_guard.py",

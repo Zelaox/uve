@@ -1,0 +1,9 @@
+{
+  "producer_ref": "deep_flow",
+  "source_system_id": "uve_flow_triage_projection",
+  "candidate_origin": "diagnostic_observation",
+  "candidate_origins": ["diagnostic_observation"],
+  "taxonomy_binding_ref": "uve_failure_classes",
+  "evidence_source_refs": ["document_rag"],
+  "identity_fields": ["diagnostic_code", "code", "rule_id"]
+}

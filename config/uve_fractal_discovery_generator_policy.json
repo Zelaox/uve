@@ -1,0 +1,52 @@
+{
+  "schema_version": "uve_fractal_discovery_generator_policy.v1",
+  "activation_capability": "generative_recursion",
+  "hypothesis_generator_manifest_glob": "config/uve_fractal_discovery_hypothesis_generators/*.json",
+  "question_templates": {
+    "unregistered_code_question": "Which contract gap does {code} expose?",
+    "dependency_question": "Which module boundary does {from_module} depend on {to_module} for?",
+    "missing_dependency_question": "Which module boundary is unassigned?",
+    "transferred_question": "Does the same semantic pattern apply to this candidate?"
+  },
+  "evidence_field_map": {
+    "supporting_refs": "evidence_refs",
+    "contradicting_refs": "contradicting_refs"
+  },
+  "rules": [
+    {
+      "rule_id": "unregistered_taxonomy_code",
+      "scope": "observation",
+      "observation_selector": "code_absent_from_taxonomy",
+      "question_template_ref": "unregistered_code_question",
+      "discriminator_ref": "taxonomy_catalog_ref",
+      "evidence_requirement": "supporting_refs",
+      "creates": ["node_created", "hypothesis_created", "candidate_generated"],
+      "candidate_kind": "unregistered_observation",
+      "candidate_origin": "unregistered_observation"
+    },
+    {
+      "rule_id": "dependency_without_hypothesis",
+      "scope": "session",
+      "observation_selector": "dependency_without_hypothesis",
+      "question_template_ref": "dependency_question",
+      "discriminator_ref": "dependency_source_ref",
+      "evidence_requirement": "supporting_refs",
+      "creates": ["node_created", "edge_created"],
+      "missing_source_reason": "policy_limit",
+      "missing_source_question_template_ref": "missing_dependency_question",
+      "candidate_origin": "module_dependency"
+    },
+    {
+      "rule_id": "semantic_key_other_adapter",
+      "scope": "observation",
+      "observation_selector": "semantic_key_other_adapter",
+      "question_template_ref": "transferred_question",
+      "discriminator_ref": "semantic_key",
+      "evidence_requirement": "supporting_refs",
+      "creates": ["node_created", "hypothesis_created", "candidate_generated"],
+      "candidate_kind": "analysis_variant",
+      "candidate_origin": "architectural_hypothesis",
+      "linked_field": "linked_observations"
+    }
+  ]
+}

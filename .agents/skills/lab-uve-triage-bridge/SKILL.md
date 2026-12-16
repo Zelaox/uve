@@ -23,7 +23,7 @@ python -B -m mcp_server.diagnostics.uve_triage_query run-summary --run-id RUN
 python -B -m mcp_server.diagnostics.uve_triage_query trace-finding --fingerprint FINGERPRINT
 ```
 
-Use `fingerprint-timeline --fp` and `comparison-show --comparison-id` for recurrence and saved comparisons. Follow evidence references to original reports and receipts, checking hashes, candidate identity and freshness. A conservative index summary is not a replacement for the original receipt and current gate validation. Missing or partial coverage is a gap, not proof that no earlier incident exists. See [TRIAGE observability](../../../docs/triage-observability.md).
+Use `fingerprint-timeline --fp` and `comparison-show --comparison-id` for recurrence and saved comparisons. Follow evidence references to original reports and receipts, checking hashes, candidate identity and freshness. A conservative index summary is not a replacement for the original receipt and current gate validation. Missing or partial coverage is a gap, not proof that no earlier incident exists. See [TRIAGE observability](../../../docs/triage-observability.md). For native fractal discovery events, metrics and slice verification, see [native fractal discovery](../../../docs/native-fractal-discovery.md) and run `collect_uve_discovery_metrics.py --mode native` only after migrations against your TRIAGE database.
 
 ## Select the investigation mode
 

@@ -1,0 +1,46 @@
+{
+  "schema_version": "uve_fractal_discovery_budget_policy.v1",
+  "required_dimensions": [
+    "records",
+    "bytes",
+    "time",
+    "memory",
+    "cpu",
+    "tokens",
+    "candidates"
+  ],
+  "dimensions": {
+    "records": {
+      "source_ref": "config/uve_triage_ingest_manifest.json#max_records_per_source"
+    },
+    "bytes": {
+      "source_ref": "config/uve_triage_ingest_manifest.json#max_source_bytes"
+    },
+    "time": {
+      "status": "unassigned"
+    },
+    "memory": {
+      "status": "unassigned"
+    },
+    "cpu": {
+      "status": "unassigned"
+    },
+    "tokens": {
+      "status": "unassigned"
+    },
+    "candidates": {
+      "status": "unassigned"
+    }
+  },
+  "termination_reasons": {
+    "converged": "converged",
+    "policy_budget": "policy_budget",
+    "budget_dimension_unassigned": "budget_dimension_unassigned",
+    "emergence_unassigned": "emergence_criterion_and_evaluator_unassigned",
+    "work_queue_pending": "work_queue_pending",
+    "blocked": "blocked",
+    "capability_unsatisfied": "capability_unsatisfied"
+  },
+  "audit_status_unassessed": "not_assessed",
+  "verification_approves_gate": false
+}

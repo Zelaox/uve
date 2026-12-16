@@ -1,0 +1,4 @@
+{
+  "schema_version": "lab_databases_neat_explorer_overlay.v1",
+  "depth_hint_fields_append_ref": "config/lab_databases_neat_meta_hints.json"
+}

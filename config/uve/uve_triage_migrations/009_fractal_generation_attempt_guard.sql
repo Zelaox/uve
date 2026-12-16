@@ -1,0 +1,1 @@
+CREATE UNIQUE INDEX discovery_generation_attempt_identity ON candidate_generations(session_id,native_attempt_id);

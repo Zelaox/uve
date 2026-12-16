@@ -1,0 +1,26 @@
+{
+  "schema_version": "uve_fractal_discovery_deduplication_policy.v1",
+  "semantic_key_fields": [
+    "rule_id",
+    "failure_scope",
+    "normalized_subject_ref",
+    "audit_finding_ref"
+  ],
+  "excluded_from_semantic_key": [
+    "candidate_id",
+    "delivery_id",
+    "sub_candidate_id",
+    "discovery_report_digest",
+    "discovery_report_ref"
+  ],
+  "evidence_merge_fields": [
+    "supporting_refs",
+    "contradicting_refs"
+  ],
+  "reopen_record_field": "reopen_trigger",
+  "reopen_triggers": [
+    "contradicting_evidence",
+    "binding_fingerprint_delta",
+    "discriminating_check_passed"
+  ]
+}

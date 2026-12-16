@@ -1,0 +1,14 @@
+{
+  "schema_version": "uve_fractal_discovery_taxonomy_bindings.v1",
+  "bindings": {
+    "uve_failure_classes": {
+      "document_ref": "uve-v4-v6-candidate/config/uve/uve_failure_class_catalog.json",
+      "container": "classes"
+    },
+    "lab_classification": {
+      "document_ref": "config/lab_uve_classification_map.json",
+      "container": "mappings",
+      "code_field": "lab_finding_code"
+    }
+  }
+}

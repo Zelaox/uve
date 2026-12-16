@@ -9,6 +9,18 @@
     ]
   },
   "profiles": {
+    "aoe_curriculum_partitions": {
+      "require_dual_inventory": true,
+      "require_identity_stable_for_pass": true,
+      "snapshot_mode": "required",
+      "runtime_delivery_binding_probe_ids": []
+    },
+    "lab_resource_profiler_bootstrap": {
+      "require_dual_inventory": true,
+      "require_identity_stable_for_pass": true,
+      "snapshot_mode": "required",
+      "runtime_delivery_binding_probe_ids": []
+    },
     "emulator_workstation_smoke": {
       "require_dual_inventory": true,
       "require_identity_stable_for_pass": true,

@@ -1,0 +1,9 @@
+{
+  "schema_version": "uve_fractal_discovery_repair_strategy.v1",
+  "strategy_id": "evidence_bound_deletion",
+  "observation_selector": "repair_claim_present",
+  "operation_kind": "evidence_bound_deletion",
+  "required_claim_fields": ["target_ref", "before_sha256"],
+  "claim_field": "deletion_claim",
+  "suppress_record_field": "deletion_applied"
+}

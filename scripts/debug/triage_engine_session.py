@@ -281,6 +281,9 @@ def main() -> int:
         paths = write_incident_bundle(repo_root=LAB_ROOT, bundle=bundle)
         report["incident_bundle"] = {k: str(v) for k, v in paths.items()}
 
+    from mcp_server.diagnostics.uve_fractal_producers import enrich_triage_report
+    enrich_triage_report(LAB_ROOT, "engine_session", report)
+
     if args.write_report or args.json_out or args.index:
         _write_report_file(LAB_ROOT, report, args.json_out)
 

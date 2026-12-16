@@ -67,6 +67,9 @@ def cmd_flow_inspect(args: argparse.Namespace) -> int:
         result = compare(receipt, _load_probe_receipt(args.with_probe_run_id), "uve_runner")
     else:
         result = triage(receipt, args.registry_ref)
+        if getattr(args, "index", False):
+            from agent_training.uve.observability_index import index_flow_discovery
+            result["discovery_index"] = index_flow_discovery(receipt)
     print(json.dumps(result, indent=2))
     return 0 if result.get("matches_receipt", True) else 2
 
@@ -183,6 +186,7 @@ def main(argv: list[str] | None = None) -> int:
         command.add_argument("--probe-run-id", required=True)
         if action == "triage":
             command.add_argument("--registry-ref")
+            command.add_argument("--index", action="store_true", help="Emit and index native discovery through the bound Lab sidecar")
         if action == "compare":
             command.add_argument("--with-probe-run-id", required=True)
         command.set_defaults(func=cmd_flow_inspect)

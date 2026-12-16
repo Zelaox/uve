@@ -3,6 +3,7 @@ from __future__ import annotations
 import importlib
 import uuid
 from time import perf_counter
+from datetime import datetime, timezone
 from typing import Any
 
 from agent_training.manifest_loader import ManifestError, load_json_ref
@@ -55,6 +56,7 @@ def _run_probe(
     lease_state: dict[str, Any],
 ) -> dict[str, Any]:
     started = perf_counter()
+    started_at = datetime.now(timezone.utc).isoformat()
     bundle = load_manifest_bundle()
     profile = load_profile(profile_ref)
     probe_catalog = bundle["_loaded"]["config/uve/uve_probe_catalog.json"]
@@ -80,6 +82,8 @@ def _run_probe(
             receipt = _lease_denied_receipt(
                 lease_probe_run_id, probe_id, probe_spec, profile, bundle, id_start, lease_id, lease_fail
             )
+            receipt["started_at"] = started_at
+            receipt["completed_at"] = datetime.now(timezone.utc).isoformat()
             receipt["profile_ref"] = profile_ref
             receipt["repair_actor_refs"] = list(repair_actor_refs or [])
             receipt["explanation"] = explain_probe(
@@ -172,6 +176,8 @@ def _run_probe(
     receipt: dict[str, Any] = {
         "schema_version": "uve_probe_receipt.v1",
         "probe_run_id": probe_run_id,
+        "started_at": started_at,
+        "completed_at": datetime.now(timezone.utc).isoformat(),
         "subject_identity": id_end,
         "probe": {
             "probe_id": probe_id,

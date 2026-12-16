@@ -16,6 +16,12 @@ def under(path, root):
     return path == root or path.startswith(root + '/')
 
 
+def lease_roots(config, policy):
+    # This grants a writer lease only; it does not expand cleanup/deletion scope.
+    database_root = config.database.parent.relative_to(config.root).as_posix()
+    return [*policy['active_work']['lease_root_prefixes'], database_root]
+
+
 def _process_created(pid):
     import psutil
 
@@ -57,7 +63,7 @@ def lease(config, policy, operation, *, lease_id=None, work_root=None, actor=Non
             if actor not in active['actor_refs'] or type(pid) is not int or pid < 1:
                 raise ValueError('Lease requires a configured actor and writer PID')
             root = config.path(work_root).relative_to(config.root).as_posix()
-            permitted = [item['relative'] for item in policy['scope']['roots']] + active['lease_root_prefixes']
+            permitted = [item['relative'] for item in policy['scope']['roots']] + lease_roots(config, policy)
             if not any(under(root, item) for item in permitted):
                 raise ValueError('Lease root falls outside the configured work roots')
             if any(part.casefold() in root.casefold() for part in policy['scope']['excluded_path_parts']):

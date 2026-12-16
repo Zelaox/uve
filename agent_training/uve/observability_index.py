@@ -39,3 +39,27 @@ def index_receipts(probes, gate=None):
             raise ValueError(f'Index sidecar exit code {output.returncode}')
     except (ValueError, KeyError, OSError, subprocess.SubprocessError) as error:
         print(f'UVE observability index not_verified ({type(error).__name__})', file=sys.stderr)
+
+
+def index_flow_discovery(receipt):
+    """Explicit optional bridge; no Lab import or mutation without --index."""
+    try:
+        binding = load_json_ref('config/uve/ai_lab_roots.json')
+        root = Path(os.environ[binding['ai_lab_root_env']]).resolve(strict=True)
+        storage = json.loads((root / binding['observability_storage_ref_from_lab']).read_bytes())
+        active = json.loads((root / storage['lab_binding_ref']).read_bytes())
+        if (root / active['training_pipeline_relative_from_repo']).resolve() != pipeline_root():
+            raise ValueError('Lab bound to another pipeline')
+        adapter = json.loads((root / storage['adapter_ref']).read_bytes())
+        if receipt['subject_identity']['project_id'] not in adapter['uve_receipt_project_ids']:
+            raise ValueError('Flow project outside sidecar policy')
+        telemetry = json.loads((root / storage['fractal_discovery_ref']).read_bytes())
+        command = [sys.executable, '-B', str(root / telemetry['flow_emitter_script_ref']),
+                   '--probe-receipt', str(resolve_log_dir() / 'probes' / (receipt['probe_run_id'] + '.json'))]
+        output = subprocess.run(command, cwd=root, capture_output=True, text=True,
+                                timeout=adapter['index_timeout_seconds'], check=False)
+        if output.returncode:
+            return {'status':'not_verified', 'reason':'flow_sidecar_failed', 'returncode':output.returncode, 'stderr':output.stderr}
+        return json.loads(output.stdout)
+    except (ValueError, KeyError, OSError, subprocess.SubprocessError) as error:
+        return {'status':'not_verified', 'reason':str(error)}

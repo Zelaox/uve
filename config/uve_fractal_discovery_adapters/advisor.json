@@ -1,0 +1,9 @@
+{
+  "producer_ref": "advisor",
+  "source_system_id": "uve_evolution_advisor",
+  "candidate_origin": "diagnostic_observation",
+  "candidate_origins": ["diagnostic_observation", "derived_lineage"],
+  "taxonomy_binding_ref": "uve_failure_classes",
+  "evidence_source_refs": ["document_rag"],
+  "identity_fields": ["proposal_id", "parent_scenario", "strategy_id", "generation", "variant_id"]
+}
